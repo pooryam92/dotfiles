@@ -1,0 +1,30 @@
+{
+  "custom-layouts": [
+    {
+      "uuid": "{A5682026-F46B-4E14-BD32-CACFFEB421E6}",
+      "name": "Spotlight",
+      "type": "canvas",
+      "info": {
+        "ref-width": 1920,
+        "ref-height": 1080,
+        "zones": [{ "X": 192, "Y": 8, "width": 1536, "height": 1064 }],
+        "sensitivity-radius": 20
+      }
+    },
+    {
+      "uuid": "{1E4AEAFB-CC58-44E5-B9A3-B541A4F41A2C}",
+      "name": "Two-up",
+      "type": "grid",
+      "info": {
+        "rows": 1,
+        "columns": 2,
+        "rows-percentage": [10000],
+        "columns-percentage": [5000, 5000],
+        "cell-child-map": [[0, 1]],
+        "show-spacing": true,
+        "spacing": 8,
+        "sensitivity-radius": 20
+      }
+    }
+  ]
+}

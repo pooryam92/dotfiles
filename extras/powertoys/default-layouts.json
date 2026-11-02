@@ -1,0 +1,26 @@
+{
+  "default-layouts": [
+    {
+      "monitor-configuration": "horizontal",
+      "layout": {
+        "uuid": "{A5682026-F46B-4E14-BD32-CACFFEB421E6}",
+        "type": "custom",
+        "show-spacing": true,
+        "spacing": 8,
+        "zone-count": 1,
+        "sensitivity-radius": 20
+      }
+    },
+    {
+      "monitor-configuration": "vertical",
+      "layout": {
+        "uuid": "",
+        "type": "rows",
+        "show-spacing": true,
+        "spacing": 8,
+        "zone-count": 2,
+        "sensitivity-radius": 20
+      }
+    }
+  ]
+}

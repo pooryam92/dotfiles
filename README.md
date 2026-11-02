@@ -38,12 +38,14 @@ in the actual config in this repo:
 - [IdeaVim](intellij/README.md) — Vim in JetBrains IDEs: leader maps, IDE actions (config only — the IDE is yours)
 - [Claude Code](claude/README.md) — the AI agent: themed status line, synced settings
 - [Windows](docs/windows.md) — **native Windows setup**: scoop, PowerShell profile, paths
+- [Windows window management](docs/windows-window-management.md) — `Win` hotkeys and one-time settings worth changing
 
 Opt-in **extras**, outside the core install (see [Extras](#extras-opt-in)):
 
 - [COSMIC on niri](extras/niri/README.md) — COSMIC's shell on a scrollable-tiling compositor
 - [keyd](extras/keyd/README.md) — system-wide key remaps: CapsLock = Esc/Ctrl, Right Alt = Super
 - [dual-key-remap](extras/dual-key-remap/README.md) — keyd's CapsLock = Esc/Ctrl remap on Windows
+- [PowerToys](extras/powertoys/README.md) — FancyZones layouts + `Win+arrow` hotkeys, light tiling on Windows
 
 ## Quick start
 
@@ -131,13 +133,14 @@ plugins update from inside nvim with `:lua vim.pack.update()`.
 
 Everything under **`extras/`** is outside the core: the root installers never
 install, update, or link it. Each extra has its own installer and README. Each
-one only exists on one OS (niri and keyd on Linux, dual-key-remap on Windows), which is exactly why they're not in the cross-platform core.
+one only exists on one OS (niri and keyd on Linux, dual-key-remap and PowerToys on Windows), which is exactly why they're not in the cross-platform core.
 
 | Extra | What | Install |
 | ----- | ---- | ------- |
 | [COSMIC on niri](extras/niri/README.md) | COSMIC's desktop parts on the niri scrollable-tiling compositor; builds niri from source | `./extras/niri/install-cosmic-niri.sh` |
 | [keyd](extras/keyd/README.md) | System-wide key remaps at the evdev layer: CapsLock = Esc (tap) / Ctrl (hold), Right Alt = Super | `./extras/keyd/install-keyd.sh` (the niri installer runs it too) |
 | [dual-key-remap](extras/dual-key-remap/README.md) | **Windows** counterpart of keyd: CapsLock = Esc (tap) / Ctrl (hold), Esc = CapsLock | `sudo pwsh -File .\extras\dual-key-remap\install-dual-key-remap.ps1` |
+| [PowerToys](extras/powertoys/README.md) | **Windows** light tiling: FancyZones spotlight / two-up layouts, `Win+arrow` moves between zones | `.\extras\powertoys\install-powertoys.ps1` |
 
 Their configs are placed by each extra's own installer (its README lists where),
 not by `setup/links.tsv`.

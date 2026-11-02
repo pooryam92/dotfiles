@@ -1,0 +1,10 @@
+{
+  "fancyzones_overrideSnapHotkeys": true,
+  "fancyzones_moveWindowsBasedOnPosition": false,
+  "fancyzones_moveWindowAcrossMonitors": false,
+  "fancyzones_appLastZone_moveWindows": true,
+  "fancyzones_quickLayoutSwitch": true,
+  "fancyzones_flashZonesOnQuickSwitch": true,
+  "fancyzones_shiftDrag": true,
+  "fancyzones_windowSwitching": true
+}

@@ -16,6 +16,9 @@ The **shell is the only real difference** — `pwsh/profile.ps1` is the Windows
 counterpart of `zsh/.zshrc`. Everything else is the identical config file linked
 to a Windows path.
 
+Moving windows around (built-in `Win` keys, PowerToys, FancyZones) has its own
+page: [windows-window-management.md](windows-window-management.md).
+
 > **Why the prompt is native (a Starship history note).** This setup used to run
 > Starship, which shells out to `starship.exe` on *every* prompt draw (~200ms of
 > lag after each command on Windows) plus ~180ms at launch. Both shells now use a
