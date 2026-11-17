@@ -2,22 +2,24 @@
 
 [FancyZones](https://learn.microsoft.com/windows/powertoys/fancyzones) snaps windows
 into zones you draw. It only acts when you move a window, so unlike komorebi it never
-lags. Windows-only and opt-in: the root `install.ps1` never touches it.
+lags. A small AutoHotkey helper snaps new windows into spotlight for you. Windows-only
+and opt-in: the root `install.ps1` never touches it.
 
 ```powershell
 .\extras\powertoys\install-powertoys.ps1             # install if missing, apply config, restart
 .\extras\powertoys\install-powertoys.ps1 export      # copy GUI edits back into the repo
-.\extras\powertoys\install-powertoys.ps1 uninstall   # winget-uninstall PowerToys
+.\extras\powertoys\install-powertoys.ps1 uninstall   # stop the helper, winget-uninstall PowerToys
 ```
 
 The JSON files here are **copied** into `%LOCALAPPDATA%\Microsoft\PowerToys\`, not
 linked: PowerToys saves by replacing the file, which silently breaks a symlink. So
 tweak in the GUI, `export`, commit. Install backs up what it overwrites (`.bak.<timestamp>`).
 
-**First run:** press `Win+r` once on each external monitor. On the laptop screen open
-the editor (`` Win+Shift+` ``) and pick **No layout**: spotlight is for big screens,
-where a full-width window means turning your head. Both choices are remembered per
-monitor and per virtual desktop, on this machine only (`applied-layouts.json`).
+**First run:** external screens start in spotlight on their own (`default-layouts.json`;
+install also resets screens saved with an older layout). On the laptop screen open the
+editor (`` Win+Shift+` ``) and pick **No layout**: spotlight is for big screens, where a
+full-width window means turning your head. Layouts are remembered per monitor and per
+virtual desktop, on this machine only (`applied-layouts.json`).
 
 ## Hotkeys
 
@@ -47,9 +49,22 @@ Spotlight is niri's default 80% column. The margins stay empty on purpose: the w
 comes to the centre, your eyes don't go to the sides. Snapped windows stack in the one
 zone (monocle). Gaps are 8px, as in niri.
 
-**Apps reopen where you last snapped them** (`appLastZone_moveWindows`), so snap each
-app once with `Win+→`. That memory is per monitor, desktop and layout; a PowerToys
-update can change monitor IDs (0.102 did), and then each app needs one more snap.
+## New windows open in spotlight
+
+FancyZones has no "default zone" setting, so `spotlight-new-windows.ahk` presses `Win+→`
+for you when an app opens a window, the same as niri opening a new 80% column. The
+window is really snapped: it stacks, `Win+PgUp/PgDn` cycles it, and FancyZones
+remembers the zone. It leaves a window alone when:
+
+- FancyZones already put it back in its last zone (`appLastZone_moveWindows`),
+- it's a dialog, splash or fullscreen window (no title bar or resizable frame),
+- it opened in the background (snapping needs focus, and it never steals focus),
+- it's on a screen narrower than 16:9. Desk monitors are 16:9 or wider; the laptop
+  is 16:10 and has No layout, where `Win+→` would be Windows' half-screen snap.
+
+In two-up a new window lands in the left zone. Pause or exit it from its tray icon.
+It runs from the repo through a Startup-folder shortcut, so edits apply on the next
+login or install.
 
 ## Files
 
@@ -62,11 +77,13 @@ update can change monitor IDs (0.102 did), and then each app needs one more snap
 - `default-layouts.json`: what a new monitor gets (spotlight).
 - `fancyzones-settings.json`: only the settings we change, merged into PowerToys' own.
   `overrideSnapHotkeys` hands `Win+←/→` to FancyZones.
+- `spotlight-new-windows.ahk`: the new-window helper (AutoHotkey v2).
 
 ## Trade-offs
 
 - `Win+R` no longer opens Run; use PowerToys Run (`Alt+Space`).
-- No auto-tiling: a never-snapped app opens where it likes. Tilers that fix that
-  (GlazeWM, FancyWM) watch every window event like komorebi did; GlazeWM is the
-  fallback if it's ever really missed.
+- One more background process (AutoHotkey, a few MB). It listens to a shell hook that
+  fires only when a taskbar window appears, not to every window event like komorebi,
+  so it can't lag. It places new windows; it never rearranges the rest. If real
+  auto-tiling is ever missed, GlazeWM is the fallback.
 - No "send window to desktop N" key; drag it in `Win+Tab`.

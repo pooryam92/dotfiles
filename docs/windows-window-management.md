@@ -40,6 +40,7 @@ instead of `Alt+Tab` roulette.
 
 - `Win+r` is the spotlight layout, not Run (use `Alt+Space`).
 - `Win+←/→` move between FancyZones zones instead of half-screen snap.
+- New windows open in the spotlight zone on wide screens (a small AutoHotkey helper).
 - CapsLock is Esc on tap, Ctrl on hold ([dual-key-remap](../extras/dual-key-remap/README.md)).
 
 ## Next to learn
