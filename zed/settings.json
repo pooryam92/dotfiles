@@ -7,11 +7,35 @@
 // Zed applies changes on save, no reload.
 {
   // ---- Editing model: Vim ----
+  "diff_view_style": "split",
+  "git_panel": {
+    "tree_view": true
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "project_panel": {
+    "dock": "left"
+  },
+  "terminal": {
+    "dock": "right"
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "fast": false,
+        "mode": "auto"
+      },
+      "type": "registry"
+    }
+  },
   "vim_mode": true,
 
   // ---- Theme ----
   // Not built in; auto_install_extensions pulls it on a fresh machine.
-  "theme": "JetBrains Islands Dark",
+  "theme": "JetBrains Dark",
   "auto_install_extensions": {
     "jetbrains-themes": true
   },
