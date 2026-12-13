@@ -27,5 +27,19 @@
       "g i": "editor::GoToImplementation",
       "g r": "editor::FindAllReferences"
     }
+  },
+  {
+    // --- Selection to the agent ---
+    // Select lines in visual mode, then:
+    //   space a e  add them to the agent chat and ask for an explanation
+    //   space a q  add them to the agent chat and leave the cursor there to type a question
+    "context": "vim_mode == visual && !menu",
+    "bindings": {
+      "space a e": [
+        "workspace::SendKeystrokes",
+        "ctrl-> e x p l a i n space t h i s space c o d e enter"
+      ],
+      "space a q": "agent::AddSelectionToThread"
+    }
   }
 ]

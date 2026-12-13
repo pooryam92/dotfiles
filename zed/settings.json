@@ -4,23 +4,43 @@
 // Linked to:  Linux ~/.config/zed/settings.json
 //             Windows %APPDATA%\Zed\settings.json
 //
-// Zed applies changes on save, no reload.
+// Zed applies changes on save, no reload. Edit this file by hand: saving from
+// Zed's Settings UI rewrites it and drops these comments.
 {
   // ---- Editing model: Vim ----
-  "diff_view_style": "split",
-  "git_panel": {
-    "tree_view": true
+  "vim_mode": true,
+  // Shows the possible next keys while a multi-key binding (g, z, [, ]) is pending.
+  "which_key": {
+    "enabled": true,
+    "delay_ms": 400
   },
-  "agent": {
-    "dock": "right",
-    "favorite_models": [],
-    "model_parameters": []
-  },
+
+  // ---- Panels: navigation left, agent + terminal right ----
   "project_panel": {
     "dock": "left"
   },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "git_panel": {
+    "dock": "left",
+    "group_by": "none",
+    "tree_view": true
+  },
   "terminal": {
     "dock": "right"
+  },
+  "agent": {
+    "dock": "right",
+    "threads_sidebar": {
+      "position": "right"
+    },
+    "default_profile": "ask",
+    "favorite_models": [],
+    "model_parameters": []
   },
   "agent_servers": {
     "claude-acp": {
@@ -31,7 +51,12 @@
       "type": "registry"
     }
   },
-  "vim_mode": true,
+
+  // ---- Diffs and Markdown ----
+  "diff_view_style": "split",
+  "markdown_preview": {
+    "open_markdown_files_in_preview": true
+  },
 
   // ---- Theme ----
   // Not built in; auto_install_extensions pulls it on a fresh machine.
