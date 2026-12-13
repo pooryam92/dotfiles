@@ -6,8 +6,7 @@
 "   e  Explorer / Project        m  Make / Run / Debug
 "   f  Files                     t  Tests / Terminal
 "   g  Goto / Git                s  Settings / Search / Symbols
-"   c  Code / Refactor           a  AI
-"   v  Vim Coach                 d  Debug (step / breakpoints)
+"   c  Code / Refactor           d  Debug (step / breakpoints)
 
 let mapleader=" "
 let maplocalleader="\\"
@@ -146,11 +145,3 @@ nmap <leader>sc <Action>(GotoClass)
 nnoremap <leader>sr :source ~/.ideavimrc<CR>
 " Show tip (install the "Vim Coach" plugin from JetBrains Marketplace)
 nmap <leader>st <Action>(com.github.pooryam92.vimcoach.actions.ShowVimTipAction)
-
-" =========================================================
-" a — AI
-" =========================================================
- map <leader>a <Action>(AIAssistant.Editor.AskAiAssistantInEditor)
-
-" Enable ideajoin — added by Vim Coach
-set ideajoin

@@ -14,7 +14,7 @@ command, and IdeaVim shows the ID to use.
 - Docs: <https://github.com/JetBrains/ideavim/blob/master/README.md>
 - Your config: `intellij/.ideavimrc` → symlinked to `~/.ideavimrc`
 
-**The config is the documentation** — `.ideavimrc` is ~130 lines organized by
+**The config is the documentation** — `.ideavimrc` is ~150 lines organized by
 leader prefix, with the namespace summarized in its header comment. Every
 custom map lives under a themed prefix (`<leader>` is **Space**):
 
@@ -25,10 +25,9 @@ custom map lives under a themed prefix (`<leader>` is **Space**):
 | `g`    | Goto (bare `g`) / Git     |
 | `c`    | Code / Refactor           |
 | `m`    | Make / Run / Debug        |
+| `d`    | Debug (step / breakpoints) |
 | `t`    | Tests / Terminal          |
 | `s`    | Settings / Search / Symbols |
-| `a`    | AI                        |
-| `v`    | Vim Coach                 |
 
 ---
 
@@ -45,7 +44,7 @@ custom map lives under a themed prefix (`<leader>` is **Space**):
   picker; set the default in **Settings → Editor → Vim**.
 - **Turn Vim off temporarily:** the **IdeaVim** entry in Tools (or the
   status-bar widget).
-- **Vim Coach** (`<leader>vt`) needs the *Vim Coach* plugin from the JetBrains
+- **Vim Coach** (`<leader>st`) needs the *Vim Coach* plugin from the JetBrains
   Marketplace; easymotion (commented out in the config) needs *AceJump*.
 
 ---
@@ -85,12 +84,12 @@ nmap <leader>gl <Action>(Git.Log)
 | `gcc` / `cs"'`    | Comment line · change surround  |
 | `<leader>cr/ca`   | Rename · quick-fix              |
 | `<leader>cf/co`   | Reformat · optimize imports     |
-| `<leader>mr/md`   | Run · Debug                     |
-| `<leader>mb/ms`   | Breakpoint · Stop               |
+| `<leader>mr/md/ms`| Run · Debug · Stop              |
+| `<leader>db/dc`   | Breakpoint · Resume             |
+| `<leader>di/dO/do`| Step into · over · out          |
 | `<leader>tr/tf`   | Run tests · rerun failed        |
 | `<leader>tt`      | Terminal                        |
 | `<leader>g…`      | Git (s/b/c/B/h/p/P)             |
 | `<leader>s…`      | Settings/action/symbol/class    |
 | `<leader>sr`      | Reload `.ideavimrc`             |
-| `<leader>a`       | Ask AI Assistant                |
-| `<leader>vt`      | Vim Coach — show tip            |
+| `<leader>st`      | Vim Coach — show tip            |
