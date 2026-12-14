@@ -185,11 +185,13 @@ function render(input) {
     const size = ctx.context_window_size;
     const u = ctx.current_usage || {};
     let used = null;
-    if (typeof ctx.used_percentage === 'number' && size) {
-      used = Math.round((size * ctx.used_percentage) / 100);
-    } else if (ctx.current_usage) {
+    // current_usage is exact; used_percentage is not relative to
+    // context_window_size (18% reported for 74k of a 1M window), so last resort.
+    if (ctx.current_usage) {
       used = (u.input_tokens || 0) + (u.output_tokens || 0) +
         (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+    } else if (typeof ctx.used_percentage === 'number' && size) {
+      used = Math.round((size * ctx.used_percentage) / 100);
     } else if (typeof ctx.total_input_tokens === 'number') {
       used = ctx.total_input_tokens + (ctx.total_output_tokens || 0);
     }
