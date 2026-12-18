@@ -1,21 +1,12 @@
-// Zed settings, shared across Linux and Windows.
-// Docs: https://zed.dev/docs/configuring-zed
-//
-// Linked to:  Linux ~/.config/zed/settings.json
-//             Windows %APPDATA%\Zed\settings.json
-//
-// Zed applies changes on save, no reload. Edit this file by hand: saving from
-// Zed's Settings UI rewrites it and drops these comments.
+// Edit by hand: saving from Zed's Settings UI rewrites this file and drops the comments.
 {
-  // ---- Editing model: Vim ----
   "vim_mode": true,
-  // Shows the possible next keys while a multi-key binding (g, z, [, ]) is pending.
   "which_key": {
     "enabled": true,
     "delay_ms": 400
   },
 
-  // ---- Panels: navigation left, agent + terminal right ----
+  // Navigation left, agent + terminal right.
   "project_panel": {
     "dock": "left"
   },
@@ -39,12 +30,21 @@
       "position": "right"
     },
     "default_profile": "ask",
+    "expand_edit_card": false,
+    "expand_terminal_card": false,
     "favorite_models": [],
     "model_parameters": []
   },
   "agent_servers": {
     "claude-acp": {
+      "favorite_config_option_values": {
+        "effort": [
+          "medium"
+        ]
+      },
       "default_config_options": {
+        "effort": "medium",
+        "model": "opus",
         "fast": false,
         "mode": "auto"
       },
@@ -52,24 +52,10 @@
     }
   },
 
-  // ---- Diffs and Markdown ----
   "diff_view_style": "split",
   "markdown_preview": {
     "open_markdown_files_in_preview": true
   },
-
-  // ---- Theme ----
-  // Not built in; auto_install_extensions pulls it on a fresh machine.
-  "theme": "JetBrains Dark",
-  "auto_install_extensions": {
-    "jetbrains-themes": true
-  },
   "cli_default_open_behavior": "existing_window",
-
-  // ---- Font: the JetBrainsMono Nerd Font the installers install ----
-  "buffer_font_family": "JetBrainsMono Nerd Font",
-  "buffer_font_size": 14,
-
-  // ---- Format on save ----
   "format_on_save": "off"
 }

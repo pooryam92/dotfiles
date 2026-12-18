@@ -2,9 +2,7 @@
 
 [Zed](https://zed.dev) is a fast, GPU-accelerated GUI code editor. In this repo
 it's the **graphical** counterpart to the terminal Neovim setup: same modal
-Vim editing, same font, with its own theme (JetBrains Islands Dark — the
-exception to the repo's Tokyo Night theme, shared with
-[VS Code](../vscode/README.md)) — so reaching for a mouse-driven
+Vim editing, on Zed's default theme and font — so reaching for a mouse-driven
 editor doesn't mean leaving the keyboard-first workflow behind (goals #1, #3).
 
 - Docs: <https://zed.dev/docs/configuring-zed> · full settings list:
@@ -13,8 +11,8 @@ editor doesn't mean leaving the keyboard-first workflow behind (goals #1, #3).
 - Your config: `zed/settings.json` + `zed/keymap.json`
 
 **The configs are the documentation** — both files are short JSONC (comments
-allowed) with the why inline: `settings.json` covers Vim mode, the theme
-extension, fonts, and format-on-save; `keymap.json` closes the small gaps
+allowed) with the why inline: `settings.json` covers Vim mode, panel docks,
+the agent, and format-on-save; `keymap.json` closes the small gaps
 between Zed's vim defaults and the Neovim/IdeaVim configs — the bare
 `Ctrl+h/j/k/l` split navigation, plus the `gi` (implementation) / `gr` (usages)
 code-navigation keys IdeaVim spells lowercase. Zed applies edits the instant you
