@@ -128,7 +128,7 @@ if ((Get-Module PSReadLine) -and
 
 # ---- zoxide (smarter cd) ----
 # `zoxide init` spawns the binary, so its output is cached to disk and dot-sourced.
-# `install.ps1 update` deletes the cache so the next shell regenerates it.
+# `install.ps1 update` (the cli unit) deletes the cache so the next shell regenerates it.
 $zoxideCache = Join-Path ([IO.Path]::GetTempPath()) 'zoxide_init.ps1'
 if (-not (Test-Path $zoxideCache)) {
   $zoxideExe = (Get-Command zoxide -ErrorAction SilentlyContinue)?.Source

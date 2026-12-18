@@ -1,12 +1,11 @@
 // VS Code settings, shared across Linux and Windows.
 // Docs: https://code.visualstudio.com/docs/getstarted/settings
 //
-// Copied, not symlinked, by the installers to:
-//   Linux:    ~/.config/Code/User/settings.json
-//   Windows:  %APPDATA%\Code\User\settings.json
-// Editing this file therefore does not affect a running VS Code; re-run the
-// installer, which backs up and replaces the live file. Machine-specific state
-// belongs in the live file, not here.
+// The installer creates a missing user settings file at these paths.
+//   Linux    ~/.config/Code/User/settings.json
+//   Windows  %APPDATA%\Code\User\settings.json
+// Existing settings stay local. Merge changes into the live file, or move it
+// aside and rerun install to start with a fresh copy. See vscode/README.md.
 {
   // ==== Markdown: open rendered, not source ====
   // Ctrl+Shift+V is the way back to the source; Ctrl+K V opens a side preview.
@@ -121,11 +120,9 @@
   // it reads too dark in full IDE chrome. Ctrl+K Ctrl+T lists what is installed.
   "workbench.colorTheme": "Dark Modern",
 
-  // ==== Font: the JetBrainsMono Nerd Font the installers install ====
-  "editor.fontFamily": "'JetBrainsMono Nerd Font', 'JetBrains Mono', monospace",
+  // ==== Font ====
   "editor.fontSize": 14,
   "editor.fontLigatures": true,
-  "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font'",
 
   // ==== Editor behaviour ====
   "editor.cursorSurroundingLines": 10,

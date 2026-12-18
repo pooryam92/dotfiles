@@ -1,4 +1,4 @@
-# ~/.zshrc — managed by dotfiles (symlinked by install.sh)
+# ~/.zshrc — managed by dotfiles (symlinked by zsh/install.sh)
 
 # ---- PATH ----
 export PATH="$HOME/.local/bin:$PATH"

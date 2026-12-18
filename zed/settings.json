@@ -24,6 +24,8 @@
   "terminal": {
     "dock": "right"
   },
+  "agent_ui_font_size": 17, // agent responses; Zed default inherits ui_font_size (16)
+  "agent_buffer_font_size": 14, // message editor, your messages, code; Zed default 12
   "agent": {
     "dock": "right",
     "threads_sidebar": {
@@ -37,17 +39,15 @@
   },
   "agent_servers": {
     "claude-acp": {
-      "favorite_config_option_values": {
-        "effort": [
-          "medium"
-        ]
-      },
+      "type": "registry"
+    },
+    "codex-acp": {
       "default_config_options": {
-        "effort": "medium",
-        "model": "opus",
-        "fast": false,
-        "mode": "auto"
+        "model": "gpt-6.3-astra"
       },
+      "type": "registry"
+    },
+    "antigravity-acp": {
       "type": "registry"
     }
   },

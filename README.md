@@ -1,55 +1,29 @@
 # dotfiles
 
-A clean terminal environment for **Linux** (Pop!_OS / Ubuntu) **and Windows**,
-themed Tokyo Night end to end. One repo, two platforms — the same configs
-are shared across both; only the shell differs (zsh on Linux, PowerShell on
-Windows).
+A keyboard-first setup for **Pop!_OS / Ubuntu** and **native Windows**.
+WezTerm handles panes and tabs. The shell is zsh on Linux and PowerShell 7
+on Windows. Both prompts show the current directory and Git branch, and
+the `>` turns red after a failed command.
 
-| Layer        | Tool                                              |
-| ------------ | ------------------------------------------------- |
-| Terminal     | [WezTerm](https://wezfurlong.org/wezterm/) — runs natively on Linux & Windows; also the multiplexer (built-in panes/tabs/splits) |
-| Shell        | zsh (Linux) / [PowerShell 7](https://learn.microsoft.com/powershell/) (Windows) |
-| Prompt       | native prompt functions on **both** shells — same layout/colors, zero subprocesses per draw (path + git branch + red-on-error `>`) |
-| Navigation   | [zoxide](https://github.com/ajeetdsouza/zoxide) — smarter `cd` (`z`/`zi`) |
-| Search       | [fzf](https://github.com/junegunn/fzf) (fuzzy picker: `Ctrl+R/T`, `Alt+C`) + [fd](https://github.com/sharkdp/fd) (fast `find`) + [ripgrep](https://github.com/BurntSushi/ripgrep) (search file contents) + [bat](https://github.com/sharkdp/bat) (previews) |
-| Editor       | [Neovim](https://neovim.io) — minimal single-file config (Tokyo Night) |
-| GUI editor   | [Zed](https://zed.dev) — fast GPU editor, Vim mode + JetBrains Islands Dark (shared `settings.json`/`keymap.json`) |
-| GUI editor   | [VS Code](https://code.visualstudio.com) — Vim mode + built-in Dark Modern; renders Markdown by default (shared `settings.json`/`keybindings.json`) |
-| IDE editing  | [IdeaVim](https://github.com/JetBrains/ideavim) — Vim plugin for JetBrains IDEs (`.ideavimrc`) |
-| AI coding    | [Claude Code](https://docs.claude.com/en/docs/claude-code) — themed status line + synced settings |
-
-> **Why WezTerm instead of Ghostty?** Ghostty has no official Windows build, so
-> the terminal layer would fork across machines. WezTerm is cross-platform and
-> Lua-configured, so a single `wezterm.lua` serves every OS.
-
- # Learn it
-
-In-depth, beginner-friendly guides to using and configuring each tool — grounded
-in the actual config in this repo:
-
-- [WezTerm](wezterm/README.md) — the terminal *and* multiplexer: the pane/tab keybinds, built-in keys, troubleshooting
-- [zsh](zsh/README.md) — the shell: what's where, common tweaks (the commented `.zshrc` is the real guide)
-- [Shell line editing](docs/shell-editing.md) — the shared emacs-style editing keys (same on zsh & PowerShell) + `Ctrl+X Ctrl+E` to edit in nvim
-- [fzf + fd + rg + bat](docs/fzf.md) — fuzzy finding: `Ctrl+R` history, `Ctrl+T` files (with previews), `Alt+C` cd, `rg` content search
-- [zoxide](docs/zoxide.md) — smarter `cd`: jump to frecent dirs with `z`/`zi`
-- [Neovim](nvim/README.md) — minimal single-file config: sensible defaults, keymaps, Tokyo Night
-- [Zed](zed/README.md) — the GUI editor: Vim mode, JetBrains Islands Dark theme, fonts, keymap
-- [VS Code](vscode/README.md) — the other GUI editor: Vim mode, built-in Dark Modern, Markdown rendered by default
-- [IdeaVim](intellij/README.md) — Vim in JetBrains IDEs: leader maps, IDE actions (config only — the IDE is yours)
-- [Claude Code](claude/README.md) — the AI agent: themed status line, synced settings
-- [Windows](docs/windows.md) — **native Windows setup**: scoop, PowerShell profile, paths
-- [Windows window management](docs/windows-window-management.md) — `Win` hotkeys and one-time settings worth changing
-
-Opt-in **extras**, outside the core install (see [Extras](#extras-opt-in)):
-
-- [COSMIC on niri](extras/niri/README.md) — COSMIC's shell on a scrollable-tiling compositor
-- [keyd](extras/keyd/README.md) — system-wide key remaps: CapsLock = Esc/Ctrl, Right Alt = Super
-- [dual-key-remap](extras/dual-key-remap/README.md) — keyd's CapsLock = Esc/Ctrl remap on Windows
-- [PowerToys](extras/powertoys/README.md) — FancyZones layouts + `Win+arrow` hotkeys, light tiling on Windows
+[Quick start](#quick-start) · [Updates](#keeping-things-updated) ·
+[Config paths](setup/README.md#config-paths) · [Cheat sheet](#cheat-sheet) · [Guides](#guides)
 
 ## Quick start
 
+Install Git before cloning and choose any [optional apps](#optional-apps)
+you use. Keep the checkout in a permanent location. The installers link
+files to it and run the Windows helpers from it.
+
+**A full install changes keyboard shortcuts.** On both platforms, tap CapsLock
+for Esc, hold it for Ctrl, and press Esc to toggle CapsLock. Linux also maps
+Right Alt to Super on all keyboards, so review [keyd](keyd/README.md) first
+if you use AltGr. To choose individual tools, run their
+[installers separately](#how-the-installers-work).
+
 ### Linux (Pop!_OS / Ubuntu)
+
+Run as your regular user. The installer uses `sudo` for packages and keyd.
+Changing the login shell with `chsh` may ask for your password separately.
 
 ```sh
 git clone https://github.com/pooryam92/dotfiles ~/dotfiles
@@ -57,9 +31,14 @@ cd ~/dotfiles
 ./install.sh
 ```
 
-### Windows (native — no WSL)
+Open a new WezTerm window or run `exec zsh`. Log out and back in to pick up
+the new login shell across your desktop session.
 
-First run from Windows PowerShell 5.1 (pwsh 7 is installed by the script):
+### Windows (native)
+
+Start in a regular Windows PowerShell 5.1 window. Have `winget` available for
+AutoHotkey. Enable Developer Mode first if you want live file links. If you
+use PowerToys, quit it from the tray before running the installer.
 
 ```powershell
 git clone https://github.com/pooryam92/dotfiles $HOME\dotfiles
@@ -67,211 +46,123 @@ cd $HOME\dotfiles
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
-See [docs/windows.md](docs/windows.md) for prerequisites (Developer Mode for live
-symlinks) and details.
+The installer sets the current user's execution policy to `RemoteSigned`,
+installs Scoop and PowerShell 7, and links the profile. The
+[AutoHotkey installer](ahk/README.md) requests elevation for its logon task.
+Declining skips that step. Open a new PowerShell 7 or WezTerm window when
+the run finishes. See [Windows setup](setup/windows.md) for details.
 
-Then open a fresh **WezTerm** window — it launches your shell with the same fast
-native prompt on both OSes. Split with `Alt+\` / `Alt+-`, hop panes
-with `Alt+h/j/k/l` (see the [Cheat sheet](#cheat-sheet) for the full set).
+### Check the setup
 
-## What the installers do
+Run `nvim --version` and look for 0.12 or newer. Type `nvim ` with a trailing
+space and press `Ctrl+T` to pick a file. In WezTerm, press `Alt+-` to split
+down and `Alt+k` to return to the upper pane.
 
-Both are **idempotent** — safe to re-run. Anything already at a target path is
-backed up to `<file>.bak.<timestamp>` before linking.
+## What gets installed
 
-One command per OS installs the **whole core**: the terminal/CLI stack, the GUI
-editors, and every config in the table under [Layout](#layout). Nothing under
-`extras/` is touched — see [Extras](#extras-opt-in).
+| Component | Linux | Windows |
+| --- | --- | --- |
+| [Command-line tools](cli/README.md) | fzf, fd, ripgrep, bat and zoxide | Same tools via Scoop |
+| Shell | [zsh](zsh/README.md), autosuggestions and syntax highlighting | [PowerShell 7](pwsh/README.md) via Scoop |
+| [Neovim](nvim/README.md) | Stable release and wl-clipboard | Neovim and win32yank via Scoop |
+| Keyboard | [keyd](keyd/README.md) system service | [AutoHotkey v2](ahk/README.md) and the `Keymap` logon task |
 
-**`install.sh` (Linux)** installs these apt packages: `zsh`, `git`, `curl`,
-`unzip`, `ca-certificates`, `fontconfig`, `wl-clipboard`, `fzf`, `fd`,
-`ripgrep`, `bat`, and the zsh plugins `zsh-autosuggestions` /
-`zsh-syntax-highlighting`. It installs **WezTerm** (nightly .deb) and — as user
-binaries in `~/.local/bin` via their official installers — **zoxide**,
-**Neovim**, and **Claude Code**. It installs the **JetBrainsMono Nerd Font**,
-**Zed** (official installer) and **VS Code** (Microsoft's apt repo), symlinks
-the configs, and sets **zsh** as the login shell (`chsh`). Steps using `sudo`
-will prompt for your password.
+### Optional apps
 
-**`install.ps1` (Windows)** uses [scoop](https://scoop.sh) (user-scope, no admin)
-to install **PowerShell 7**, **WezTerm**, **zoxide**, **Neovim**, **fd**,
-**ripgrep**, **bat**, **Zed**, plus `fzf` (fuzzy finder) and `win32yank`
-(Neovim's clipboard), and the Nerd Font. It also installs **Claude Code** (its
-own native installer, not scoop) and **VS Code** (winget, user scope), then
-links the configs. See [docs/windows.md](docs/windows.md).
+You can link editor and terminal configs before installing the apps.
+VS Code extensions and PowerToys setup need the apps installed.
 
-Both also install the VS Code extensions its config needs, read from
-`vscode/extensions.txt` (Vim mode and Claude Code — the theme is built in) — one
-list, both OSes. **IdeaVim** is config-only: the repo ships `.ideavimrc`, the
-JetBrains IDE itself is yours to install.
+| App | How to install | What this repo configures |
+| --- | --- | --- |
+| [WezTerm](wezterm/README.md) | Use the nightly build for [Linux](https://wezterm.org/install/linux.html) (`wezterm-nightly`) or [Windows](https://wezterm.org/install/windows.html) | Shell, panes, tabs and Tokyo Night |
+| [Zed](zed/README.md) | [Linux installer](https://zed.dev/docs/linux) or `winget install -e --id ZedIndustries.Zed` | Vim mode, keymap, panels and agent rules |
+| [VS Code](vscode/README.md) | [Standard installer](https://code.visualstudio.com/download) with `code` on `PATH` | Keybindings, initial settings and [extensions](vscode/extensions.txt) |
+| [IdeaVim](intellij/README.md) | Add the IdeaVim plugin to your JetBrains IDE | `.ideavimrc` |
+| [PowerToys](powertoys/README.md) | Windows only, `winget install --id Microsoft.PowerToys --scope user` | FancyZones layouts, hotkeys and a window-snapping helper |
+
+WezTerm and Neovim use Tokyo Night. Zed keeps its default theme, and VS Code
+uses Dark Modern. The setup requires no extra font installation.
+
+## How the installers work
+
+Each tool has its own installer. The root scripts run them in
+[platform order](setup/README.md) and stop if a tool fails.
+
+Run these examples from the repo root. Omitting the command runs `install`.
+Use `help` to see what a particular installer manages.
+
+| Task | Linux | Windows (PowerShell 7) |
+| --- | --- | --- |
+| Show full installer help | `./install.sh help` | `.\install.ps1 help` |
+| Install the command-line tools | `./cli/install.sh` | `.\cli\install.ps1` |
+| Update Neovim | `./nvim/install.sh update` | `.\nvim\install.ps1 update` |
+| Link Zed's config | `./zed/install.sh` | `.\zed\install.ps1` |
+| Apply VS Code settings if missing and install extensions | `./vscode/install.sh` | `.\vscode\install.ps1` |
+
+After fixing a failure, rerun the root command to finish the remaining tools.
+If an optional app was skipped, run just that tool's installer once it's ready.
 
 ### Keeping things updated
 
-The **config files** are symlinks into this repo, so `git pull` is all it takes to
-update them on every machine. The **tools** are install-once, though — re-running
-`install.sh`/`install.ps1` with no argument skips anything already present and never
-upgrades it. To bump everything to its latest release:
+Run `git pull` to update the checkout. Linked configs follow those changes.
+See [After editing](setup/README.md#after-editing) for copies and reloads.
+Run the update command for your platform from the repo root.
 
-```bash
-./install.sh update     # Linux: apt upgrade + re-fetch the GitHub-release tools
+```sh
+./install.sh update
 ```
 
 ```powershell
-.\install.ps1 update    # Windows: scoop update for the managed apps
-                        # (run it from Windows Terminal: scoop can't replace a running WezTerm)
+.\install.ps1 update
 ```
 
-There's no version bookkeeping — apt/scoop and the release downloads always fetch
-latest, so `update` just re-runs them and the package manager prints what moved.
-WezTerm tracks the **nightly** channel on both OSes (upstream hasn't tagged a release
-since 2024; nightly is the maintained one). Claude Code self-updates on its own, as
-do Zed (Linux) and VS Code (Windows); `update` moves Zed on Windows (scoop) and VS
-Code on Linux (apt), and re-applies `vscode/extensions.txt` on both. Neovim's
-plugins update from inside nvim with `:lua vim.pack.update()`.
-
-## Extras (opt-in)
-
-Everything under **`extras/`** is outside the core: the root installers never
-install, update, or link it. Each extra has its own installer and README. Each
-one only exists on one OS (niri and keyd on Linux, dual-key-remap and PowerToys on Windows), which is exactly why they're not in the cross-platform core.
-
-| Extra | What | Install |
-| ----- | ---- | ------- |
-| [COSMIC on niri](extras/niri/README.md) | COSMIC's desktop parts on the niri scrollable-tiling compositor; builds niri from source | `./extras/niri/install-cosmic-niri.sh` |
-| [keyd](extras/keyd/README.md) | System-wide key remaps at the evdev layer: CapsLock = Esc (tap) / Ctrl (hold), Right Alt = Super | `./extras/keyd/install-keyd.sh` (the niri installer runs it too) |
-| [dual-key-remap](extras/dual-key-remap/README.md) | **Windows** counterpart of keyd: CapsLock = Esc (tap) / Ctrl (hold), Esc = CapsLock | `sudo pwsh -File .\extras\dual-key-remap\install-dual-key-remap.ps1` |
-| [PowerToys](extras/powertoys/README.md) | **Windows** light tiling: FancyZones spotlight / two-up layouts, `Win+arrow` moves between zones | `.\extras\powertoys\install-powertoys.ps1` |
-
-Their configs are placed by each extra's own installer (its README lists where),
-not by `setup/links.tsv`.
-
-## Layout
-
-Most configs are **shared** between Linux and Windows and linked into place, so
-edits here take effect immediately. Only the shell config differs.
-
-The setup machinery lives in **`setup/`**: the link targets below are data in
-[`setup/links.tsv`](setup/links.tsv), read by the shared helpers in
-`setup/lib.sh` / `setup/lib.ps1`. Adding a config is one `links.tsv` row; adding
-a tool is one `install_*` call in `install.sh` (Linux) and/or a `$SCOOP_APPS`
-entry in `setup/lib.ps1` (Windows). Only `install.sh` / `install.ps1` stay at
-the repo root as the entry points. Anything that can't be cross-platform goes
-under `extras/` with its own installer instead (see [Extras](#extras-opt-in)).
-
-| Repo file                | Linux target                  | Windows target                          |
-| ------------------------ | ----------------------------- | --------------------------------------- |
-| `wezterm/wezterm.lua`    | `~/.config/wezterm/wezterm.lua` | `%USERPROFILE%\.config\wezterm\wezterm.lua` |
-| `nvim/`                  | `~/.config/nvim`              | `%LOCALAPPDATA%\nvim` (junction)        |
-| `zed/settings.json`      | `~/.config/zed/settings.json` | `%APPDATA%\Zed\settings.json`           |
-| `zed/keymap.json`        | `~/.config/zed/keymap.json`   | `%APPDATA%\Zed\keymap.json`             |
-| `vscode/settings.json`   | `~/.config/Code/User/settings.json` (**copied**, not linked — see [vscode/README.md](vscode/README.md)) | `%APPDATA%\Code\User\settings.json` |
-| `vscode/keybindings.json`| `~/.config/Code/User/keybindings.json` | `%APPDATA%\Code\User\keybindings.json` |
-| `intellij/.ideavimrc`    | `~/.ideavimrc`                | `%USERPROFILE%\.ideavimrc`              |
-| `zsh/.zshrc`             | `~/.zshrc`                    | —                                       |
-| `pwsh/profile.ps1`       | —                             | `$PROFILE.CurrentUserAllHosts`          |
-| `claude/statusline.js`   | `~/.claude/statusline.js`     | `%USERPROFILE%\.claude\statusline.js`   |
-| `claude/settings.json`   | `~/.claude/settings.json`     | `%USERPROFILE%\.claude\settings.json`   |
-
-After editing:
-
-- **WezTerm** – auto-reloads on save (`ctrl+shift+r` forces it).
-- **zsh** – `exec zsh` (or open a new shell). **PowerShell** – `. $PROFILE`.
-- **Neovim** – restart `nvim` (plugins via `:lua vim.pack.update()`).
-- **Zed** – applies settings/keymap edits on save; no reload.
-- **VS Code** – keybinding edits apply on save. `vscode/settings.json` is a
-  **copy**, not a link (it would otherwise push work/machine settings into this
-  public repo), so editing it needs an installer re-run — see
-  [vscode/README.md](vscode/README.md).
+- **Linux** refreshes apt once, upgrades managed packages, fetches zoxide
+  and managed Neovim releases, and rebuilds keyd.
+- **Windows** updates Scoop packages and requests an AutoHotkey upgrade
+  through winget. The pwsh upgrade is skipped while pwsh is running.
+  See [Updating on Windows](setup/windows.md#updating).
+- **Both** reapply VS Code extensions if `code` is available. Update GUI apps
+  separately. Inside Neovim, run `:lua vim.pack.update()` for plugins.
 
 ## Cheat sheet
 
-The keys and commands that drive this setup **every day** — same on Linux and
-Windows unless noted. This is a curated subset; each block links to its canonical
-full table. (App-specific editor keys — [IdeaVim](intellij/README.md),
-[Zed](zed/README.md), [VS Code](vscode/README.md), [Neovim](nvim/README.md) —
-live in their own guides.)
-
-**WezTerm — panes, tabs, terminal** · full table: [wezterm/README.md](wezterm/README.md)
-
-Direct `Alt` chords — no prefix, no leader, no modes.
+### WezTerm
 
 | Keys | Action |
-| ---- | ------ |
-| `Alt+\` / `Alt+-` | Split pane **right** / **down** |
-| `Alt+h/j/k/l` | Move focus between panes |
+| --- | --- |
+| `Alt+\` / `Alt+-` | Split right / down |
+| `Alt+h/j/k/l` | Move between panes |
 | `Alt+Shift+h/j/k/l` | Resize the focused pane |
-| `Alt+z` | **Zoom** pane to fill the tab (toggle) |
-| `Alt+w` | **Close** the pane — and the tab, once it's the last pane |
-| `Alt+t` | New **tab** · `Alt+1`…`9` jump to tab |
-| `Ctrl+s` | **Copy mode** — vim motions, `/` search, `y` yank, `Esc` out |
-| `Ctrl+Shift+Space` | **QuickSelect** — label & copy any path/URL/hash on screen, no mouse |
-| `Ctrl+Shift+P` | Command palette (fuzzy-search every action) |
+| `Alt+z` | Toggle pane zoom |
+| `Alt+w` | Close the focused pane without confirmation, closing the tab if it's the last pane |
+| `Alt+t` / `Alt+1…9` | New tab / jump to a tab |
+| `Ctrl+S` | Enter copy mode. Use `/` to search, `y` to copy and `Esc` to exit |
+| `Ctrl+Shift+Space` | QuickSelect a path, URL or hash |
+| `Ctrl+Shift+P` | Open the command palette |
 
-**Shell — line editing & history** · full table: [docs/shell-editing.md](docs/shell-editing.md)
+### Shell
 
-Emacs-style, always-on (no modes) — identical on zsh and PowerShell.
+| Keys or command | Action |
+| --- | --- |
+| `Ctrl+A` / `Ctrl+E` | Move to the start / end of the line |
+| `Ctrl+W` / `Alt+D` | Delete the previous / next word |
+| `Ctrl+U` | Clear the line in zsh or delete back to the start of input in PowerShell |
+| `Ctrl+K` | Delete to the end of the line |
+| `Alt+.` | Insert the last argument from history |
+| `↑` / `↓` | Search history by prefix |
+| `Ctrl+X Ctrl+E` | Edit the command in Neovim |
+| `Ctrl+R` | Search history with fzf in zsh or PSReadLine in PowerShell |
+| `Ctrl+T` / `Alt+C` | Insert a file path / change directory with fzf |
+| `rg pattern` / `fd name` | Search file contents / names |
+| `z name` / `zi name` | Jump to a known directory / pick one interactively |
+| `z -` / `z` | Previous directory / home |
+| `ll` / `la` | List entries with details / names, including hidden entries |
+| `..` / `...` | Go up one / two directories |
 
-| Keys | Action |
-| ---- | ------ |
-| `Ctrl+A` / `Ctrl+E` | Jump to **start** / **end** of line |
-| `Alt+B` / `Alt+F` | Move **back** / **forward** a word |
-| `Ctrl+W` / `Alt+D` | Delete word **behind** / **ahead** |
-| `Ctrl+U` / `Ctrl+K` | Kill **whole line** / to **end of line** |
-| `Alt+.` | Insert the **last argument** of the previous command |
-| `↑` / `↓` | **Prefix**-search history (type first, then ↑) |
-| `Ctrl+X Ctrl+E` | Edit the current command in **nvim** |
+## Guides
 
-**Finding things — fuzzy pick & search** · full table: [docs/fzf.md](docs/fzf.md)
-
-| Keys / command | Action |
-| -------------- | ------ |
-| `Ctrl+R` | Fuzzy reverse-search **history** |
-| `Ctrl+T` | Insert a **file path** at the cursor (bat preview) *(zsh)* |
-| `Alt+C` | Fuzzy-**cd** into a subdirectory *(zsh)* |
-| `rg <pattern>` | Search file **contents** (skips `.gitignore`/`.git`) |
-| `fd <fragment>` | Find **files by name** |
-
-**Getting around — jump & aliases** · full table: [docs/zoxide.md](docs/zoxide.md)
-
-| Command | Action |
-| ------- | ------ |
-| `z <frag>` | Jump to the most **frecent** dir matching `frag` |
-| `zi <frag>` | Interactive pick from matches (fzf) |
-| `z -` | Previous directory · `z` (no arg) → home |
-| `ll` / `la` | `ls -lah` / `ls -A` |
-| `..` / `...` | Up one / two directories |
-
-## How it fits together
-
-- WezTerm pins the shell via `default_prog` (`pwsh` on Windows, `/usr/bin/zsh` on
-  Linux), so it launches the right shell regardless of the system default — you
-  get the full setup immediately. The `is_windows` branch in `wezterm.lua` is the
-  only place the terminal layer diverges.
-- WezTerm is also the multiplexer — panes, tabs, and splits are built in, driven
-  by direct `Alt` chords in `wezterm.lua`. There's no separate multiplexer
-  process to start, and the same keybinds work identically on both platforms.
-- Tokyo Night is configured natively in WezTerm (built-in scheme); Neovim uses
-  `folke/tokyonight.nvim`, and the shell prompts use ANSI named colors that follow
-  the terminal palette — no theme files to install.
-
-## Customizing
-
-| Want to…                     | Edit                                                |
-| ---------------------------- | --------------------------------------------------- |
-| Change font / size / opacity | `wezterm/wezterm.lua`                               |
-| Change pane/tab keybinds     | the `config.keys` block in `wezterm/wezterm.lua`    |
-| Change the prompt            | the prompt block in `zsh/.zshrc` (Linux) / the `prompt` function in `pwsh/profile.ps1` (Windows) |
-| Change the Claude status line| `claude/statusline.js` (see [claude/README.md](claude/README.md)) |
-| Stop `.md` opening rendered  | the `workbench.editorAssociations` block in `vscode/settings.json` (diffs already open as text via `diffEditorAssociations`) |
-| Add a VS Code extension      | one line in `vscode/extensions.txt`, then re-run `./install.sh` / `.install.ps1` (or `update`) |
-| Add aliases / env            | `zsh/.zshrc` (Linux) / `pwsh/profile.ps1` (Windows) |
-| Switch theme                 | `color_scheme` in WezTerm (prompts follow the terminal palette) |
-
-## Troubleshooting
-
-- **Boxes/missing icons in the prompt** — the Nerd Font isn't active. Re-run the
-  installer and set WezTerm's font to *JetBrainsMono Nerd Font*.
-- **Windows-specific issues** — see [docs/windows.md](docs/windows.md)
-  (ExecutionPolicy, Developer Mode, OneDrive profile path, Neovim clipboard).
-- **Shell didn't change to zsh (Linux)** — run `chsh -s "$(command -v zsh)"` and
-  log out/in.
+- **Setup** — [installers and config paths](setup/README.md), [Windows setup](setup/windows.md)
+- **Shell** — [zsh](zsh/README.md), [PowerShell](pwsh/README.md), [editing shortcuts](cli/shell-editing.md)
+- **Search and navigation** — [command-line tools](cli/README.md), [fzf, fd, rg and bat](cli/fzf.md), [zoxide](cli/zoxide.md)
+- **Terminal and editors** — [WezTerm](wezterm/README.md), [Neovim](nvim/README.md), [Zed](zed/README.md), [VS Code](vscode/README.md), [Git worktrees](vscode/worktrees.md), [IdeaVim](intellij/README.md)
+- **Keyboard and windows** — [keyd](keyd/README.md), [AutoHotkey](ahk/README.md), [FancyZones](powertoys/README.md), [Windows shortcuts](setup/windows.md#window-management)

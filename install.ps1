@@ -1,109 +1,62 @@
-# Dotfiles front door for Windows — installs and updates the terminal + editor stack.
-# install is install-once (scoop install no-ops on apps already present); update upgrades.
+# Dotfiles front door for Windows: runs every Windows unit's install.ps1, in order, with
+# the same command. Each unit also works alone (.\nvim\install.ps1).
 #
-#   .\install.ps1              install everything (default)
-#   .\install.ps1 update       force every managed app to its latest release
+#   .\install.ps1              install everything (default; idempotent)
+#   .\install.ps1 update       upgrade every managed tool to its latest release
 #
 # First run, before pwsh 7 exists, under Windows PowerShell 5.1:
 #   powershell -ExecutionPolicy Bypass -File install.ps1
+# Kept 5.1-compatible and ASCII-only for that run.
 #
 # Enable Windows "Developer Mode" once (Settings -> System -> For developers) so file
 # symlinks can be created unprivileged; otherwise configs are copied instead.
+[CmdletBinding()]
 param(
-  [string] $Command = 'install'
+  [string] $Command = 'install',
+  [Alias('h')] [switch] $Help
 )
+if ($Help) { $Command = 'help' }
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'setup\lib.ps1')
 
-# --- install ----------------------------------------------------------------
-function Invoke-Install {
-  Info "Setting ExecutionPolicy (CurrentUser -> RemoteSigned)…"
-  Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force
+# pwsh first: it sets the ExecutionPolicy and brings the pwsh 7 the later units run in.
+# The remappers go last, so a failure there can't skip the config links.
+$UNITS = @('pwsh', 'cli', 'nvim', 'wezterm', 'zed', 'intellij', 'vscode', 'ahk', 'powertoys')
 
-  # --- packages ------------------------------------------------------------
-  Ensure-Scoop
-  # The nvim config is colorscheme-only, so zig and the tree-sitter CLI stay out.
-  Info "Installing packages via scoop…"
-  scoop install @($SCOOP_APPS)
+$USAGE = @"
+usage: .\install.ps1 [install|update|help]
+  install     install the command-line core + keymap, link every config (default)
+  update      upgrade every managed tool to its latest release
 
-  # Not a scoop app, and the official installer self-updates, so run it only when absent.
-  Info "Installing Claude Code…"
-  if (Get-Command claude -ErrorAction SilentlyContinue) {
-    Info "claude already installed ($(claude --version 2>$null))"
-  } else {
-    try { Invoke-RestMethod -Uri 'https://claude.ai/install.ps1' | Invoke-Expression }
-    catch { Warn "Claude Code install failed ($_). See https://docs.anthropic.com/en/docs/claude-code" }
+Units, in order: $($UNITS -join ' ')
+Run one alone with .\<unit>\install.ps1 [install|update|help], from pwsh 7.
+"@
+
+# Each unit runs in its own process so its `exit` can't end the whole run. The pwsh unit
+# always runs in Windows PowerShell: scoop won't replace pwsh while a pwsh process runs.
+# The rest run in pwsh 7 once it exists (powertoys needs it); scoop's shims aren't on
+# this session's PATH yet on a first run, hence the explicit path.
+function Get-UnitShell([string] $unit) {
+  if ($unit -eq 'pwsh') { return 'powershell' }
+  if (Get-Command pwsh -ErrorAction SilentlyContinue) { return 'pwsh' }
+  $scoopPwsh = Join-Path $SCOOP_DIR 'shims\pwsh.exe'
+  if (Test-Path $scoopPwsh) { return $scoopPwsh }
+  throw "PowerShell 7 missing after the pwsh unit. Check the Scoop installation."
+}
+
+function Invoke-All([string] $cmd) {
+  foreach ($unit in $UNITS) {
+    Info "[$unit] $cmd"
+    & (Get-UnitShell $unit) -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "$unit\install.ps1") $cmd
+    if ($LASTEXITCODE -ne 0) { throw "unit '$unit' failed (exit $LASTEXITCODE); fix it and re-run - every unit is idempotent." }
   }
-
-  Test-NvimShadow
-  Test-WeztermShadow
-
-  # --- GUI editors ---------------------------------------------------------
-  # Zed is in $SCOOP_APPS above; VS Code comes from winget.
-  Install-VSCode
-  Install-VSCodeExtensions
-
-  # --- config links --------------------------------------------------------
-  $profilePath = Resolve-ProfilePath
-  Invoke-Links $profilePath
-
-  # -------------------------------------------------------------------------
-  Info "Done. Open WezTerm to start using the new setup."
-  Info "It launches pwsh with the native prompt; Alt+\\ splits, Ctrl+p = pane mode."
+  Info "Done. Open WezTerm to start using the setup (restart your shell to pick up new versions)."
   Warn "If configs were COPIED (not linked), enable Developer Mode and re-run for live edits."
 }
 
-# --- update -----------------------------------------------------------------
-
-function Invoke-Update {
-  if (-not (Get-Command scoop -ErrorAction SilentlyContinue)) { Warn "scoop not found — run install first."; exit 1 }
-
-  Info "Refreshing scoop manifests…"
-  scoop update | Out-Null
-  # scoop treats every nightly stamp as equal, so without update_nightly it never moves
-  # wezterm-nightly forward. Idempotent; set here so existing machines pick it up too.
-  scoop config update_nightly true | Out-Null
-  # scoop refuses to replace an app with a running process, and this shell normally lives
-  # inside WezTerm, so skip wezterm-nightly with a pointer when that WezTerm is scoop's.
-  $apps = $SCOOP_APPS
-  if ($env:WEZTERM_EXECUTABLE -like (Join-Path $env:USERPROFILE 'scoop\apps\wezterm-nightly\*')) {
-    Warn "Running inside scoop's WezTerm, so wezterm-nightly is skipped (scoop won't replace a running app)."
-    Warn "    To move WezTerm forward, run '.\install.ps1 update' from Windows Terminal or conhost."
-    $apps = $apps | Where-Object { $_ -ne 'wezterm-nightly' }
-  }
-  Info "Upgrading managed scoop apps to the latest…"
-  scoop update @($apps)
-  Test-WeztermShadow
-
-  # The profile caches zoxide's init to disk and never re-checks the binary, so delete the
-  # cache or an upgraded zoxide keeps running the old init.
-  $tmp = [IO.Path]::GetTempPath()
-  Remove-Item (Join-Path $tmp 'zoxide_init.ps1') -Force -ErrorAction SilentlyContinue
-
-  if (Get-Command claude -ErrorAction SilentlyContinue) {
-    Info "Updating Claude Code…"
-    try { claude update } catch { Warn "claude update failed; it also self-updates on launch" }
-  }
-
-  # Zed moved with the scoop apps above; VS Code self-updates. Extensions re-run so new
-  # lines in vscode\extensions.txt land on every update.
-  Install-VSCodeExtensions
-
-  Info "Done. Restart your shell (. `$PROFILE) to pick up the new versions."
-}
-
-function Show-Usage {
-  Write-Host @'
-usage: .\install.ps1 [command]
-  install     install the terminal + editor stack (default; idempotent, safe to re-run)
-  update      force every managed app to its latest release
-'@
-}
-
-# ---------------------------------------------------------------------------
 switch ($Command.ToLower()) {
-  'install'  { Invoke-Install }
-  'update'   { Invoke-Update }
-  { $_ -in 'help','-h','--help' } { Show-Usage }
-  default    { Write-Host "unknown command: $Command`n"; Show-Usage; exit 2 }
+  'install' { Invoke-All 'install' }
+  'update'  { Invoke-All 'update' }
+  { $_ -in 'help', '-h', '--help' } { Write-Host $USAGE }
+  default   { Write-Host "unknown command: $Command"; Write-Host $USAGE; exit 2 }
 }

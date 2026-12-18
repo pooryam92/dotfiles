@@ -1,62 +1,54 @@
 # Zed
 
-[Zed](https://zed.dev) is a fast, GPU-accelerated GUI code editor. In this repo
-it's the **graphical** counterpart to the terminal Neovim setup: same modal
-Vim editing, on Zed's default theme and font — so reaching for a mouse-driven
-editor doesn't mean leaving the keyboard-first workflow behind (goals #1, #3).
+[Zed](https://zed.dev) uses Vim mode, its default theme, split diffs and
+Markdown preview. The project, outline, collaboration and Git panels dock
+on the left. The terminal and agent dock on the right.
 
-- Docs: <https://zed.dev/docs/configuring-zed> · full settings list:
-  <https://zed.dev/docs/reference/all-settings> · keymaps:
-  <https://zed.dev/docs/key-bindings>
-- Your config: `zed/settings.json` + `zed/keymap.json`
+## Install and update
 
-**The configs are the documentation** — both files are short JSONC (comments
-allowed) with the why inline: `settings.json` covers Vim mode, panel docks,
-the agent, and format-on-save; `keymap.json` closes the small gaps
-between Zed's vim defaults and the Neovim/IdeaVim configs — the bare
-`Ctrl+h/j/k/l` split navigation, plus the `gi` (implementation) / `gr` (usages)
-code-navigation keys IdeaVim spells lowercase. Zed applies edits the instant you
-save — no reload step.
+Install Zed from the [Linux instructions](https://zed.dev/docs/linux) or
+run `winget install -e --id ZedIndustries.Zed` on Windows. From the repo root,
+run [`./zed/install.sh`](install.sh) or [`.\zed\install.ps1`](install.ps1).
+Both `install` and `update` link the following files. Zed handles app updates.
+
+| File | Purpose |
+| --- | --- |
+| [settings.json](settings.json) | Editor preferences, panel placement, preview and agent configuration |
+| [keymap.json](keymap.json) | Custom shortcuts added to Zed's built-in bindings |
+| [AGENTS.md](AGENTS.md) | Instructions for the agent |
+
+The destination is `~/.config/zed/` on Linux or `%APPDATA%\Zed\` on Windows.
+Edit the JSONC files directly to preserve their comments. Linked settings
+and keybindings reload on save. See [Windows link behavior](../setup/README.md#config-paths)
+if the installer copied the files.
+
+## Keybindings
+
+| Context | Keys | Action |
+| --- | --- | --- |
+| Vim control modes | `Ctrl+h/j/k/l` | Focus the pane to the left, below, above or right |
+| Normal | `gi` | Go to implementation |
+| Normal | `gr` | Find all references |
+| Visual | `Space a q` | Add the selection to the agent thread and type a question |
+| Visual | `Space a e` | Send the selection to the agent with an explanation request |
+| Markdown normal mode or preview | `Space m t` | Switch between source and preview |
+
+The Vim bindings yield to an open menu. The custom `gr` mapping takes
+precedence over longer commands beginning with `gr`. The keymap comments
+list alternate shortcuts for rename and code actions.
+
+## Editor and agent settings
+
+- Markdown files open in preview with a maximum content width of 1,100 px.
+  Use `Space m t` to start editing.
+- Format on save is off. The which-key hint delay is 400 ms.
+- The agent starts in the `ask` profile. The registry entries in
+  `agent_servers` are editor integrations. The installers only link the
+  configuration.
+
+See Zed's [settings reference](https://zed.dev/docs/reference/all-settings),
+[Vim guide](https://zed.dev/docs/vim) and [keybinding guide](https://zed.dev/docs/key-bindings).
 
 ---
 
-## How it's wired in this repo
-
-Both files are linked by the main installers (`install.sh` / `install.ps1`):
-
-| Repo file            | Linux target                  | Windows target                |
-| -------------------- | ----------------------------- | ----------------------------- |
-| `zed/settings.json`  | `~/.config/zed/settings.json` | `%APPDATA%\Zed\settings.json` |
-| `zed/keymap.json`    | `~/.config/zed/keymap.json`   | `%APPDATA%\Zed\keymap.json`   |
-
-> Note the case: Zed's config dir is lowercase `zed` on Linux (XDG) but
-> capitalized `Zed` on Windows (Roaming `%APPDATA%`).
-
-**Zed is part of the core install.** `install.sh` uses Zed's official installer
-(Linux) and `install.ps1` gets it from scoop (Windows), then both link the
-configs above. Zed self-updates on Linux; on Windows `.\install.ps1 update` moves
-it forward with the other scoop apps.
-
----
-
-## Working with the config
-
-- **Toggle Vim mode at runtime:** command palette (`Ctrl-Shift-P`) →
-  "workspace: toggle vim mode" — no file edit needed. Vim-specific options live
-  under a `"vim"` settings block: <https://zed.dev/docs/vim>.
-- **Discover an action name** for a keybinding: open the command palette, find
-  the command, and its action id is shown — paste that as the binding value.
-- **Map-type settings merge over defaults** (e.g. `auto_install_extensions`),
-  and the keymap is **additive** — you only spell out what you're changing;
-  Zed's built-in bindings stay.
-
----
-
-## Next upgrade
-
-This config keeps keymaps minimal on purpose. The natural next step — if you
-want Zed to feel like the IdeaVim setup — is to port the **`<leader>`
-namespace** (Space-prefixed maps grouped by area: `f` files, `g` goto/git, `c`
-code, …) into `keymap.json` using Zed's Vim leader support. See the
-[IdeaVim guide](../intellij/README.md) for the namespace to mirror and
-<https://zed.dev/docs/vim> for how Zed expresses multi-key Vim bindings.
+[All guides](../README.md#guides)

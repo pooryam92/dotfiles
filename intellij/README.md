@@ -1,95 +1,69 @@
 # IdeaVim
 
-[IdeaVim](https://github.com/JetBrains/ideavim) is the **Vim emulation plugin
-for JetBrains IDEs** (IntelliJ, PyCharm, WebStorm, Rider, …). It gives you Vim
-motions, modes, and mappings inside the IDE editor, while letting you bind keys
-to the IDE's own *actions* (refactor, goto, run, git, tool windows). The config
-file is `~/.ideavimrc` and uses Vimscript syntax.
+[IdeaVim](https://github.com/JetBrains/ideavim) adds Vim editing and
+JetBrains IDE actions to IntelliJ IDEA, Rider, PyCharm and other JetBrains
+IDEs. The shared config is [.ideavimrc](.ideavimrc).
 
-The key idea is `<Action>(...)` — that's how a Vim mapping triggers a native
-JetBrains command. You find an action's ID with the **IdeaVim: track action
-Ids** toggle (or `:action VimFindActionIdAction`): enable it, run any IDE
-command, and IdeaVim shows the ID to use.
+## Install and update
 
-- Docs: <https://github.com/JetBrains/ideavim/blob/master/README.md>
-- Your config: `intellij/.ideavimrc` → symlinked to `~/.ideavimrc`
+Install the IDE and enable its IdeaVim plugin. From the repo root, run
+[`./intellij/install.sh`](install.sh) on Linux or
+[`.\intellij\install.ps1`](install.ps1) on Windows. Both `install` and
+`update` link the config to `~/.ideavimrc` on Linux or
+`%USERPROFILE%\.ideavimrc` on Windows. Manage the plugin in the IDE.
 
-**The config is the documentation** — `.ideavimrc` is ~150 lines organized by
-leader prefix, with the namespace summarized in its header comment. Every
-custom map lives under a themed prefix (`<leader>` is **Space**):
+Press `Space f c` to open the live config and `Space s r` to reload it
+after saving. If Windows [copied the file](../setup/README.md#config-paths),
+rerun the installer to apply repo changes before reloading.
 
-| Prefix | Theme                     |
-| ------ | ------------------------- |
-| `e`    | Explorer / Project        |
-| `f`    | Files                     |
-| `g`    | Goto (bare `g`) / Git     |
-| `c`    | Code / Refactor           |
-| `m`    | Make / Run / Debug        |
-| `d`    | Debug (step / breakpoints) |
-| `t`    | Tests / Terminal          |
-| `s`    | Settings / Search / Symbols |
+## Keybindings
 
----
+Space is the leader. Press the letters in sequence, using Shift for
+uppercase letters. For example, `Space g P` pushes changes.
 
-## Day-to-day usage
+| Keys | Action |
+| --- | --- |
+| `Ctrl+h/j/k/l` | Move between splits |
+| `Alt+j` / `Alt+k` | Move the current line down / up |
+| `Space -` / `Space \|` | Split below / right |
+| `Space Space` / `Space /` | Go to file / find in path |
+| `Space e` / `Space e p` | Toggle the file tree / focus the Project tool window |
+| `Space n h` | Clear search highlighting |
+| `gd` / `gD` | Go to declaration / super method |
+| `gi` / `gy` / `gr` | Go to implementation / type declaration / find usages |
+| `ga` / `gR` | Show intention actions / rename |
+| `gcc` / `cs"'` | Comment a line / change surrounding double quotes to single quotes |
+| `Alt+n` / `Alt+i` / `Alt+o` / `Alt+c` | Step over / into / out / resume |
 
-- **Edit then reload:** open with `<leader>fc`, change something, save, then
-  `<leader>sr` to apply without restarting the IDE.
-- **Discover a binding target:** enable **IdeaVim: track action Ids**, run the
-  IDE command via menu/shortcut, note the ID, then map it with `<Action>(ID)`.
-- **Verify an action exists:** if a map "does nothing," the action ID is wrong —
-  most failures are typos in the ID (this is exactly what bit the old reload
-  map: `deaVim.…` instead of `IdeaVim.…`).
-- **Resolve a key clash** (IdeaVim vs IDE shortcut): the IDE pops a handler
-  picker; set the default in **Settings → Editor → Vim**.
-- **Turn Vim off temporarily:** the **IdeaVim** entry in Tools (or the
-  status-bar widget).
-- **Vim Coach** (`<leader>st`) needs the *Vim Coach* plugin from the JetBrains
-  Marketplace; easymotion (commented out in the config) needs *AceJump*.
+### Shortcuts after Space
 
----
+| Group | Keys after Space |
+| --- | --- |
+| Files | `fr` recent files · `fn` new item · `fc` edit `.ideavimrc` |
+| Git | `gs` version control · `gb` branches · `gc` commit · `gB` annotate · `gh` file history · `gp` update project · `gP` push |
+| Code | `cr` rename · `ca` intention actions · `cf` reformat · `co` optimize imports |
+| Run | `mr` run · `md` debug · `ms` stop |
+| Debug | `db` breakpoint · `dc` resume · `dC` run to cursor · `di` step into · `dO` step over · `do` step out · `dt` stop · `de` evaluate |
+| Tests and terminal | `tr` run class · `tf` rerun failed tests · `tl` rerun · `t` or `tt` terminal |
+| Settings and search | `so` settings · `sa` actions · `ss` symbols · `sc` classes · `sr` reload config · `st` Vim Coach tip |
 
-## Common tweaks
+`Space s t` requires the optional Vim Coach plugin. See the
+[VS Code guide](../vscode/README.md#keybindings) for comparable shortcuts.
 
-**Add an emulated plugin** — `set <name>` near the others (e.g. uncomment
-`easymotion`/`multiple-cursors`, or add `set ReplaceWithRegister`, `set argtextobj`).
+## Adding an IDE action
 
-**Map a new IDE action** (find the ID first via tracking):
+Enable **IdeaVim: track action Ids** or run `:action VimFindActionIdAction`.
+Trigger the desired IDE action and copy its ID into a mapping. For example,
+this adds `Space g l` for the Git log.
+
 ```vim
 nmap <leader>gl <Action>(Git.Log)
 ```
 
-**Syntax notes:**
-- Escape a literal `|` in a mapping as `\|` (see `<leader>\|`).
-- Use `<Action>(ID)` for IDE actions; use `:cmd<CR>` only for real ex-commands
-  (`:e`, `:nohlsearch`, `:NERDTreeToggle`).
-- `nmap` is recursive; `nnoremap`/`noremap` aren't — prefer the `noremap` forms
-  unless you need recursion. (Most `<Action>(...)` maps are written `nmap` here
-  because there's nothing to recurse into.)
+Use `nmap` with `<Action>(ID)` and `nnoremap` for plain Ex commands such as
+`:nohlsearch<CR>`. Escape a literal pipe as `\|`. For shortcut conflicts,
+check **Settings → Editor → Vim**.
 
 ---
 
-## Cheatsheet
-
-| Keys              | Action                          |
-| ----------------- | ------------------------------- |
-| `<Space>`         | leader                          |
-| `<leader><space>` | Go to file                      |
-| `<leader>/`       | Find in path · `<leader>nh` clear hl |
-| `<leader>e`       | Toggle file tree                |
-| `Ctrl+h/j/k/l`    | Move between splits             |
-| `<leader>-` / `\|`| Split horizontal / vertical     |
-| `Alt+j` / `Alt+k` | Move line down / up             |
-| `gd gi gy` / `gr` | Goto decl/impl/type · usages    |
-| `gcc` / `cs"'`    | Comment line · change surround  |
-| `<leader>cr/ca`   | Rename · quick-fix              |
-| `<leader>cf/co`   | Reformat · optimize imports     |
-| `<leader>mr/md/ms`| Run · Debug · Stop              |
-| `<leader>db/dc`   | Breakpoint · Resume             |
-| `<leader>di/dO/do`| Step into · over · out          |
-| `<leader>tr/tf`   | Run tests · rerun failed        |
-| `<leader>tt`      | Terminal                        |
-| `<leader>g…`      | Git (s/b/c/B/h/p/P)             |
-| `<leader>s…`      | Settings/action/symbol/class    |
-| `<leader>sr`      | Reload `.ideavimrc`             |
-| `<leader>st`      | Vim Coach — show tip            |
+[All guides](../README.md#guides)

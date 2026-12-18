@@ -1,45 +1,49 @@
 # zsh
 
-[zsh](https://www.zsh.org) is the **shell** — the program that reads what you
-type, runs commands, and manages history/completion/aliases. It's the glue of
-this setup: it loads the plugins and draws the prompt. (Panes/tabs are WezTerm's
-job — see [wezterm/README.md](../wezterm/README.md) — not the shell's.)
+[.zshrc](.zshrc) configures interactive zsh on Pop!_OS and Ubuntu.
+It puts `~/.local/bin` first on `PATH`, sets `EDITOR=nvim` and reads
+`.git/HEAD` for the branch in the prompt, including in Git worktrees.
 
-The config is **plugin-manager-free**: it sources the two plugins packaged by
-apt (autosuggestions, syntax-highlighting) directly, so there's nothing extra to
-update. The prompt is native zsh — no Starship, no subprocess per draw — and
-renders identically to the pwsh prompt on Windows (goal #3): same layout, same
-colors, same read-`.git/HEAD`-directly trick.
+## Install and update
 
-- Docs: <https://zsh.sourceforge.io/Doc/> · a gentler guide:
-  <https://thevaluable.dev/zsh-install-configure-mouseless/>
-- Your config: `zsh/.zshrc` → symlinked to `~/.zshrc`
+Run from the repo root. [install.sh](install.sh) uses apt to install zsh,
+zsh-autosuggestions and zsh-syntax-highlighting. It links `~/.zshrc` and
+runs `chsh` if your login shell differs. The update command upgrades the
+packages and checks the link without changing the login shell.
 
-> **The config is the documentation.** `.zshrc` is ~125 commented lines — read
-> it top to bottom. It runs once per **interactive** shell: edit it, then
-> `exec zsh` (or open a new shell) to apply.
+```sh
+./zsh/install.sh
+./zsh/install.sh update
+```
 
-## Where the guides live
+Run `exec zsh` after editing the linked file. To check your login shell,
+run `getent passwd "$USER" | cut -d: -f7`. A new login session picks up
+the change. [WezTerm](../wezterm/README.md) starts `/usr/bin/zsh` directly.
 
-- **Editing keys** — emacs mode, accepting autosuggestions, `Ctrl+X Ctrl+E`
-  (edit in nvim), `Alt+.` (last arg): one canonical cheatsheet for both shells
-  in [shell-editing.md](../docs/shell-editing.md)
-- **Fuzzy keys** — `Ctrl+R` history · `Ctrl+T` files · `Alt+C` cd, plus the
-  fd/rg/bat toolkit: [fzf.md](../docs/fzf.md)
-- **Directory jumping** — `z` / `zi`: [zoxide.md](../docs/zoxide.md)
+## Daily use
 
-## Common tweaks
+- [Line editing](../cli/shell-editing.md) covers Emacs mode, history,
+  autosuggestions and editing a command in Neovim.
+- [fzf](../cli/fzf.md) handles `Ctrl+R` for history, `Ctrl+T` for files
+  and `Alt+C` for directories. [zoxide](../cli/zoxide.md) provides `z` and `zi`.
+  Install the [CLI tools](../cli/README.md) if you ran this unit by itself.
+- `ll` runs `ls -lah` and `la` runs `ls -A`. Use `..` or `...` to move up
+  one or two directories.
 
-**Alias, env var, or function** — add to the Aliases section:
+## Customizing
+
+Add aliases and functions to the aliases section of [.zshrc](.zshrc).
+For example, these give you a short Git status command and a function
+to create and enter a directory.
 
 ```sh
 alias gs='git status'
 mkcd() { mkdir -p "$1" && cd "$1"; }
 ```
 
-**A tool that needs shell init** (nvm, direnv, …) — mirror the zoxide line near
-the end of the file:
+The two zsh plugins load from their apt package paths. If you also use
+nvm, the profile loads `~/.nvm/nvm.sh` when present.
 
-```sh
-command -v direnv >/dev/null && eval "$(direnv hook zsh)"
-```
+---
+
+[All guides](../README.md#guides)
