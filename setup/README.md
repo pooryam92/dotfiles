@@ -1,12 +1,16 @@
 # Installers and config paths
 
-Each tool folder has an installer for the platforms it supports. The root
-scripts pass the same command to each installer in order.
+The root scripts own every plain config link (the table below). A tool
+folder has an installer only when it installs software or needs more than a
+link. The root scripts pass the same command to each installer in order.
+`link` relinks the configs without running any installer.
 
 | Platform | Order |
 | --- | --- |
-| Linux | `cli`, `zsh`, `nvim`, `wezterm`, `zed`, `intellij`, `vscode`, `keyd` |
-| Windows | `pwsh`, `cli`, `nvim`, `wezterm`, `zed`, `intellij`, `vscode`, `ahk`, `powertoys` |
+| Linux | links, `cli`, `zsh`, `nvim`, `vscode`, `keyd` |
+| Windows | `pwsh`, links, `cli`, `nvim`, `vscode`, `ahk`, `powertoys` |
+
+On Windows the links follow `pwsh`, which reports the profile path.
 
 The root [Linux installer](../install.sh) refreshes apt once for the full
 run. The [Windows installer](../install.ps1) runs each tool in its own
@@ -20,14 +24,14 @@ See [Quick start](../README.md#quick-start) for the initial commands.
 - [lib.ps1](lib.ps1) provides paths, logging, Scoop setup and error handling,
   `Link-Config` and `Copy-Config`.
 
-The tool installers source these helpers. Run the installer in a tool's
-folder to work on that tool alone.
+The root and tool installers source these helpers. Run the installer in a
+tool's folder to work on that tool alone.
 
 ## Config paths
 
 The link helpers keep matching links and back up conflicting paths as
 `<name>.bak.<timestamp>` before linking. On Windows, file links fall back
-to copies if link creation fails. Rerun the installer to refresh those copies.
+to copies if link creation fails. Run `.\install.ps1 link` to refresh those copies.
 
 | Source | Linux target | Windows target |
 | --- | --- | --- |
@@ -35,7 +39,7 @@ to copies if link creation fails. Rerun the installer to refresh those copies.
 | [pwsh/profile.ps1](../pwsh/profile.ps1) | — | `$PROFILE.CurrentUserAllHosts` |
 | [nvim/](../nvim/README.md) | `~/.config/nvim` | `%LOCALAPPDATA%\nvim` (junction) |
 | [wezterm/wezterm.lua](../wezterm/wezterm.lua) | `~/.config/wezterm/wezterm.lua` | `%USERPROFILE%\.config\wezterm\wezterm.lua` |
-| [zed/](../zed/README.md) settings, keymap and `AGENTS.md` | `~/.config/zed/` | `%APPDATA%\Zed\` |
+| [zed/](../zed/README.md) settings and keymap | `~/.config/zed/` | `%APPDATA%\Zed\` |
 | [intellij/.ideavimrc](../intellij/.ideavimrc) | `~/.ideavimrc` | `%USERPROFILE%\.ideavimrc` |
 | [vscode/](../vscode/README.md) keybindings and initial settings | `~/.config/Code/User/` | `%APPDATA%\Code\User\` |
 | [keyd/default.conf](../keyd/default.conf) | `/etc/keyd/default.conf` (copy) | — |

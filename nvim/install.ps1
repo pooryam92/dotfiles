@@ -1,8 +1,8 @@
-# Neovim + win32yank (its clipboard) via scoop, and the config dir junctioned to
-# %LOCALAPPDATA%\nvim.
+# Neovim + win32yank (its clipboard) via scoop. The config dir is junctioned to
+# %LOCALAPPDATA%\nvim by the root installer (.\install.ps1 link).
 #
 #   .\nvim\install.ps1           install (default; idempotent)
-#   .\nvim\install.ps1 update    upgrade them to the latest, relink
+#   .\nvim\install.ps1 update    upgrade them to the latest
 [CmdletBinding()]
 param(
   [string] $Command = 'install',
@@ -14,13 +14,10 @@ $ErrorActionPreference = 'Stop'
 
 $APPS = @('neovim', 'win32yank')
 
-function Link-Nvim { Link-Config $PSScriptRoot (Join-Path $env:LOCALAPPDATA 'nvim') -Directory }
-
 function Invoke-Install {
   Ensure-Scoop
   Info "Installing $($APPS -join ', ') via scoop..."
   Invoke-Scoop install @APPS
-  Link-Nvim
 }
 
 function Invoke-Update {
@@ -28,7 +25,6 @@ function Invoke-Update {
   Info "Upgrading $($APPS -join ', ')..."
   Invoke-Scoop update | Out-Null
   Invoke-Scoop update @APPS
-  Link-Nvim
 }
 
 switch ($Command.ToLower()) {

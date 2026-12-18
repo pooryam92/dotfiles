@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Links keybindings.json, seeds settings.json and installs the extensions in
-# extensions.txt. Config only: install VS Code yourself (README.md has the pointer).
+# Seeds settings.json and installs the extensions in extensions.txt. keybindings.json is
+# linked by the root installer (./install.sh link). Install VS Code yourself (README.md
+# has the pointer).
 #
-#   ./vscode/install.sh           link + copy the config, install extensions (default)
-#   ./vscode/install.sh update    relink keybindings, re-apply extensions.txt
+#   ./vscode/install.sh           seed settings.json if missing, install extensions (default)
+#   ./vscode/install.sh update    re-apply extensions.txt
 set -euo pipefail
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/setup/lib.sh"
@@ -27,15 +28,12 @@ install_extensions() {
 
 case "${1:-install}" in
   install)
-    link "$DOTFILES/vscode/keybindings.json" "$USER_DIR/keybindings.json"
     copy_config "$DOTFILES/vscode/settings.json" "$USER_DIR/settings.json"
     install_extensions ;;
-  update)
-    link "$DOTFILES/vscode/keybindings.json" "$USER_DIR/keybindings.json"
-    install_extensions ;;
+  update) install_extensions ;;
   help|-h|--help)
     echo "usage: ./vscode/install.sh [install|update]"
-    echo "  install   link keybindings.json, seed settings.json only if missing, install extensions"
-    echo "  update    relink keybindings.json, re-apply extensions.txt" ;;
+    echo "  install   seed settings.json only if missing, install extensions"
+    echo "  update    re-apply extensions.txt" ;;
   *) echo "unknown command: $1" >&2; exit 2 ;;
 esac

@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# zsh + its two plugins (apt), ~/.zshrc linked into the repo, and zsh as the login shell.
+# zsh + its two plugins (apt) and zsh as the login shell. ~/.zshrc is linked by the root
+# installer (./install.sh link).
 #
 #   ./zsh/install.sh           install (default; idempotent)
-#   ./zsh/install.sh update    upgrade the apt packages, relink
+#   ./zsh/install.sh update    upgrade the apt packages
 set -euo pipefail
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/setup/lib.sh"
@@ -25,7 +26,6 @@ cmd_install() {
   refresh_apt
   sudo apt-get install --no-remove -y "${APT[@]}"
   mkdir -p "$HOME/.cache"
-  link "$DOTFILES/zsh/.zshrc" "$HOME/.zshrc"
   set_login_shell
 }
 
@@ -34,14 +34,13 @@ cmd_update() {
   refresh_apt
   sudo apt-get install --no-remove --only-upgrade -y "${APT[@]}"
   mkdir -p "$HOME/.cache"
-  link "$DOTFILES/zsh/.zshrc" "$HOME/.zshrc"
 }
 
 usage() {
   cat <<'EOF'
 usage: ./zsh/install.sh [command]
-  install     install zsh + plugins, link ~/.zshrc, make zsh the login shell (default)
-  update      upgrade zsh + plugins, relink ~/.zshrc
+  install     install zsh + plugins, make zsh the login shell (default)
+  update      upgrade zsh + plugins
 EOF
 }
 

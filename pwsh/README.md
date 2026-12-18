@@ -14,8 +14,10 @@ powershell -ExecutionPolicy Bypass -File pwsh\install.ps1
 ```
 
 [install.ps1](install.ps1) sets `RemoteSigned` for the current user, installs
-Scoop if missing, installs PowerShell 7 and asks `pwsh` for the user's
-all-hosts profile path. This accounts for a redirected Documents folder.
+Scoop if missing and installs PowerShell 7. The root installer then asks
+`pwsh` for the user's all-hosts profile path and links the profile there.
+This accounts for a redirected Documents folder. Run `.\install.ps1 link`
+to link only the configs.
 
 To upgrade PowerShell itself, close running `pwsh` sessions and run the
 following from Windows PowerShell 5.1.
@@ -24,8 +26,8 @@ following from Windows PowerShell 5.1.
 powershell -ExecutionPolicy Bypass -File pwsh\install.ps1 update
 ```
 
-If a `pwsh` process is running, the installer skips the upgrade and still
-checks the profile link. The update command requires an existing Scoop install.
+If a `pwsh` process is running, the installer skips the upgrade. The update
+command requires an existing Scoop install.
 
 ## Check the profile
 

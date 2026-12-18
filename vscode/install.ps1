@@ -1,8 +1,9 @@
-# Links keybindings.json, seeds settings.json and installs the extensions in
-# extensions.txt. Config only: install VS Code yourself (README.md has the pointer).
+# Seeds settings.json and installs the extensions in extensions.txt. keybindings.json is
+# linked by the root installer (.\install.ps1 link). Install VS Code yourself (README.md
+# has the pointer).
 #
-#   .\vscode\install.ps1           link + copy the config, install extensions (default)
-#   .\vscode\install.ps1 update    relink keybindings, re-apply extensions.txt
+#   .\vscode\install.ps1           seed settings.json if missing, install extensions (default)
+#   .\vscode\install.ps1 update    re-apply extensions.txt
 [CmdletBinding()]
 param(
   [string] $Command = 'install',
@@ -31,24 +32,16 @@ function Install-Extensions {
   }
 }
 
-function Link-Keybindings {
-  Link-Config (Join-Path $PSScriptRoot 'keybindings.json') (Join-Path $USER_DIR 'keybindings.json')
-}
-
 switch ($Command.ToLower()) {
   'install' {
-    Link-Keybindings
     Copy-Config (Join-Path $PSScriptRoot 'settings.json') (Join-Path $USER_DIR 'settings.json')
     Install-Extensions
   }
-  'update' {
-    Link-Keybindings
-    Install-Extensions
-  }
+  'update'  { Install-Extensions }
   { $_ -in 'help', '-h', '--help' } {
     Write-Host "usage: .\vscode\install.ps1 [install|update]"
-    Write-Host "  install   link keybindings.json, seed settings.json only if missing, install extensions"
-    Write-Host "  update    relink keybindings.json, re-apply extensions.txt"
+    Write-Host "  install   seed settings.json only if missing, install extensions"
+    Write-Host "  update    re-apply extensions.txt"
   }
   default { Write-Host "unknown command: $Command"; exit 2 }
 }

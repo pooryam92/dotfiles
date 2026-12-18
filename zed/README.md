@@ -7,15 +7,14 @@ on the left. The terminal and agent dock on the right.
 ## Install and update
 
 Install Zed from the [Linux instructions](https://zed.dev/docs/linux) or
-run `winget install -e --id ZedIndustries.Zed` on Windows. From the repo root,
-run [`./zed/install.sh`](install.sh) or [`.\zed\install.ps1`](install.ps1).
-Both `install` and `update` link the following files. Zed handles app updates.
+run `winget install -e --id ZedIndustries.Zed` on Windows. The root installer
+links the following files; run `./install.sh link` or `.\install.ps1 link`
+to link only the configs. Zed handles app updates.
 
 | File | Purpose |
 | --- | --- |
 | [settings.json](settings.json) | Editor preferences, panel placement, preview and agent configuration |
 | [keymap.json](keymap.json) | Custom shortcuts added to Zed's built-in bindings |
-| [AGENTS.md](AGENTS.md) | Instructions for the agent |
 
 The destination is `~/.config/zed/` on Linux or `%APPDATA%\Zed\` on Windows.
 Edit the JSONC files directly to preserve their comments. Linked settings

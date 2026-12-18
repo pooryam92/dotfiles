@@ -75,7 +75,7 @@ VS Code extensions and PowerToys setup need the apps installed.
 | App | How to install | What this repo configures |
 | --- | --- | --- |
 | [WezTerm](wezterm/README.md) | Use the nightly build for [Linux](https://wezterm.org/install/linux.html) (`wezterm-nightly`) or [Windows](https://wezterm.org/install/windows.html) | Shell, panes, tabs and Tokyo Night |
-| [Zed](zed/README.md) | [Linux installer](https://zed.dev/docs/linux) or `winget install -e --id ZedIndustries.Zed` | Vim mode, keymap, panels and agent rules |
+| [Zed](zed/README.md) | [Linux installer](https://zed.dev/docs/linux) or `winget install -e --id ZedIndustries.Zed` | Vim mode, keymap, panels and agent settings |
 | [VS Code](vscode/README.md) | [Standard installer](https://code.visualstudio.com/download) with `code` on `PATH` | Keybindings, initial settings and [extensions](vscode/extensions.txt) |
 | [IdeaVim](intellij/README.md) | Add the IdeaVim plugin to your JetBrains IDE | `.ideavimrc` |
 | [PowerToys](powertoys/README.md) | Windows only, `winget install --id Microsoft.PowerToys --scope user` | FancyZones layouts, hotkeys and a window-snapping helper |
@@ -85,8 +85,10 @@ uses Dark Modern. The setup requires no extra font installation.
 
 ## How the installers work
 
-Each tool has its own installer. The root scripts run them in
-[platform order](setup/README.md) and stop if a tool fails.
+The root scripts link every config, then run the installers of the tools
+that need software installed, in [platform order](setup/README.md). They
+stop if a tool fails. Configs for apps you install yourself (WezTerm, Zed,
+IdeaVim) are only linked, so they have no installer of their own.
 
 Run these examples from the repo root. Omitting the command runs `install`.
 Use `help` to see what a particular installer manages.
@@ -96,7 +98,7 @@ Use `help` to see what a particular installer manages.
 | Show full installer help | `./install.sh help` | `.\install.ps1 help` |
 | Install the command-line tools | `./cli/install.sh` | `.\cli\install.ps1` |
 | Update Neovim | `./nvim/install.sh update` | `.\nvim\install.ps1 update` |
-| Link Zed's config | `./zed/install.sh` | `.\zed\install.ps1` |
+| Relink every config, nothing else | `./install.sh link` | `.\install.ps1 link` |
 | Apply VS Code settings if missing and install extensions | `./vscode/install.sh` | `.\vscode\install.ps1` |
 
 After fixing a failure, rerun the root command to finish the remaining tools.

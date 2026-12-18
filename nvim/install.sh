@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Neovim (latest stable release, as a user binary) + wl-clipboard, and the config dir
-# linked to ~/.config/nvim.
+# Neovim (latest stable release, as a user binary) + wl-clipboard. The config dir is
+# linked to ~/.config/nvim by the root installer (./install.sh link).
 #
 #   ./nvim/install.sh           install (default; idempotent)
-#   ./nvim/install.sh update    re-fetch the latest Neovim, upgrade wl-clipboard, relink
+#   ./nvim/install.sh update    re-fetch the latest Neovim, upgrade wl-clipboard
 set -euo pipefail
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/setup/lib.sh"
@@ -62,7 +62,6 @@ cmd_install() {
   else
     info "Installing Neovim…"; fetch_nvim
   fi
-  link "$DOTFILES/nvim" "$HOME/.config/nvim"
 }
 
 cmd_update() {
@@ -70,14 +69,13 @@ cmd_update() {
   refresh_apt
   sudo apt-get install --no-remove --only-upgrade -y "${APT[@]}"
   info "Upgrading Neovim…"; fetch_nvim
-  link "$DOTFILES/nvim" "$HOME/.config/nvim"
 }
 
 usage() {
   cat <<'EOF'
 usage: ./nvim/install.sh [command]
-  install     install Neovim + wl-clipboard, link ~/.config/nvim (default; idempotent)
-  update      re-fetch the latest Neovim, upgrade wl-clipboard, relink
+  install     install Neovim + wl-clipboard (default; idempotent)
+  update      re-fetch the latest Neovim, upgrade wl-clipboard
 EOF
 }
 

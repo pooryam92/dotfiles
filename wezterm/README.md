@@ -11,14 +11,14 @@ Use the nightly build. On [Linux](https://wezterm.org/install/linux.html),
 install `wezterm-nightly` from WezTerm's apt repository. On
 [Windows](https://wezterm.org/install/windows.html), use the nightly installer.
 
-Run [`./wezterm/install.sh`](install.sh) or [`.\wezterm\install.ps1`](install.ps1)
-from the repo root. Both `install` and `update` link the config to
-`~/.config/wezterm/wezterm.lua`, where `~` is `%USERPROFILE%` on Windows.
-Update WezTerm through the source you used to install it.
+The root installer links the config to `~/.config/wezterm/wezterm.lua`,
+where `~` is `%USERPROFILE%` on Windows. Run `./install.sh link` or
+`.\install.ps1 link` to link only the configs. Update WezTerm through the
+source you used to install it.
 
 New panes run [`/usr/bin/zsh`](../zsh/README.md) on Linux and
 [`pwsh -NoLogo`](../pwsh/README.md) on Windows. Install those shells first
-if you're running individual installers.
+if you only ran `link`.
 
 ## Keybindings
 

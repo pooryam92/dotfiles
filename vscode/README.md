@@ -15,8 +15,9 @@ so a portable installation with its own data directory needs different paths.
 | Linux | [`./vscode/install.sh`](install.sh) | `./vscode/install.sh update` |
 | Windows | [`.\vscode\install.ps1`](install.ps1) | `.\vscode\install.ps1 update` |
 
-Run from the repo root. Both commands link keybindings and apply the extension
-list. Only `install` creates a missing settings file. If `code` is unavailable,
+Run from the repo root. Both commands apply the extension list. Only
+`install` creates a missing settings file. The root installer links the
+keybindings (`./install.sh link` / `.\install.ps1 link`). If `code` is unavailable,
 the config steps still run and the installer skips extensions. Once
 `code --version` works, run the unit's `update` to install them.
 Update VS Code itself through the app or your package manager.
@@ -26,7 +27,7 @@ Update VS Code itself through the app or your package manager.
 | File | Linux | Windows | Behavior |
 | --- | --- | --- | --- |
 | [settings.json](settings.json) | `~/.config/Code/User/settings.json` | `%APPDATA%\Code\User\settings.json` | Copied once if missing |
-| [keybindings.json](keybindings.json) | `~/.config/Code/User/keybindings.json` | `%APPDATA%\Code\User\keybindings.json` | Linked on install and update |
+| [keybindings.json](keybindings.json) | `~/.config/Code/User/keybindings.json` | `%APPDATA%\Code\User\keybindings.json` | Linked by the root installer |
 | [extensions.txt](extensions.txt) | `code` CLI | `code` CLI | Read on install and update |
 
 **Existing settings stay in place.** To adopt changes, merge them into the

@@ -7,9 +7,9 @@ It puts `~/.local/bin` first on `PATH`, sets `EDITOR=nvim` and reads
 ## Install and update
 
 Run from the repo root. [install.sh](install.sh) uses apt to install zsh,
-zsh-autosuggestions and zsh-syntax-highlighting. It links `~/.zshrc` and
-runs `chsh` if your login shell differs. The update command upgrades the
-packages and checks the link without changing the login shell.
+zsh-autosuggestions and zsh-syntax-highlighting and runs `chsh` if your
+login shell differs. The update command only upgrades the packages. The
+root installer links `~/.zshrc` (`./install.sh link` does only that).
 
 ```sh
 ./zsh/install.sh

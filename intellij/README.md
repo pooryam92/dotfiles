@@ -6,15 +6,14 @@ IDEs. The shared config is [.ideavimrc](.ideavimrc).
 
 ## Install and update
 
-Install the IDE and enable its IdeaVim plugin. From the repo root, run
-[`./intellij/install.sh`](install.sh) on Linux or
-[`.\intellij\install.ps1`](install.ps1) on Windows. Both `install` and
-`update` link the config to `~/.ideavimrc` on Linux or
-`%USERPROFILE%\.ideavimrc` on Windows. Manage the plugin in the IDE.
+Install the IDE and enable its IdeaVim plugin. The root installer links
+the config to `~/.ideavimrc` on Linux or `%USERPROFILE%\.ideavimrc` on
+Windows; `./install.sh link` or `.\install.ps1 link` does only that. Manage
+the plugin in the IDE.
 
 Press `Space f c` to open the live config and `Space s r` to reload it
 after saving. If Windows [copied the file](../setup/README.md#config-paths),
-rerun the installer to apply repo changes before reloading.
+run `.\install.ps1 link` to apply repo changes before reloading.
 
 ## Keybindings
 

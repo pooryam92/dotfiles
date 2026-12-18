@@ -28,14 +28,14 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 The [root installer](../install.ps1) runs each tool in a separate process.
 The [PowerShell unit](../pwsh/README.md) runs first in Windows PowerShell.
 It sets the current user's execution policy to `RemoteSigned`, bootstraps
-Scoop, installs PowerShell 7 and links the profile. The remaining installers
-run in PowerShell 7.
+Scoop and installs PowerShell 7. The root installer then links every config,
+including the profile. The remaining installers run in PowerShell 7.
 
 | Component | What happens |
 | --- | --- |
 | [CLI tools](../cli/README.md) and [Neovim](../nvim/README.md) | Scoop installs the search tools, Neovim and win32yank from its main bucket. |
-| [WezTerm](../wezterm/README.md), [Zed](../zed/README.md) and [IdeaVim](../intellij/README.md) | Their installers link configs, even when the apps are absent. |
-| [VS Code](../vscode/README.md) | The installer links keybindings, creates missing settings and installs extensions when `code` is available. |
+| [WezTerm](../wezterm/README.md), [Zed](../zed/README.md) and [IdeaVim](../intellij/README.md) | The root installer links their configs, even when the apps are absent. |
+| [VS Code](../vscode/README.md) | The root installer links keybindings. The unit creates missing settings and installs extensions when `code` is available. |
 | [AutoHotkey](../ahk/README.md) | A UAC prompt allows this unit to set up its elevated logon task. Declining skips the keymap. |
 | [PowerToys](../powertoys/README.md) | The installer merges FancyZones settings if PowerToys is installed and closed. The snapping helper also needs AutoHotkey v2. |
 
@@ -120,8 +120,8 @@ These are manual preferences. The installers leave them alone.
 
 - **Missing prompt or bindings** — check the [all-hosts profile](../pwsh/README.md#check-the-profile)
   in PowerShell 7. A redirected Documents folder can change its location.
-- **Edits don't appear** — if a file was copied as a fallback, rerun that
-  unit after enabling Developer Mode. [VS Code settings](../vscode/README.md#how-its-wired-in-this-repo)
+- **Edits don't appear** — if a file was copied as a fallback, run
+  `.\install.ps1 link` after enabling Developer Mode. [VS Code settings](../vscode/README.md#how-its-wired-in-this-repo)
   are always a separate file.
 - **Skipped FancyZones setup** — quit PowerToys, then run
   `.\powertoys\install.ps1` in PowerShell 7 from the repo root.

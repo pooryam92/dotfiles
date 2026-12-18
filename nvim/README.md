@@ -16,9 +16,9 @@ first plugin download.
 | Windows | [`.\nvim\install.ps1`](install.ps1) | `.\nvim\install.ps1 update` |
 
 - **Linux** — the installer extracts the stable release under `~/.local/nvim`,
-  links `~/.local/bin/nvim`, installs wl-clipboard for Wayland and links the
-  config directory at `~/.config/nvim`. Updates replace only releases marked
-  with `~/.local/nvim/.dotfiles-installed`. An existing independent installation
+  links `~/.local/bin/nvim` and installs wl-clipboard for Wayland. The root
+  installer links the config directory at `~/.config/nvim`. Updates replace
+  only releases marked with `~/.local/nvim/.dotfiles-installed`. An existing independent installation
   needs its own update method.
 - **Windows** — Scoop installs `neovim` and `win32yank`. The installer creates
   a junction from `%LOCALAPPDATA%\nvim` to this folder.
