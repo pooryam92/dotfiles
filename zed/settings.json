@@ -54,7 +54,13 @@
 
   "diff_view_style": "split",
   "markdown_preview": {
-    "open_markdown_files_in_preview": true
+    "open_markdown_files_in_preview": true,
+    "limit_content_width": true, // false = full pane width
+    "max_width": 1100, // px; Zed default 800
+    "font_size": null, // px 6-100; null = follows the editor font size, incl. zoom
+    "font_family": null, // null = ui_font_family
+    "code_font_family": null, // null = buffer_font_family
+    "heading_font_weight": 600 // 100-900
   },
   "cli_default_open_behavior": "existing_window",
   "format_on_save": "off"

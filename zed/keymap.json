@@ -14,6 +14,9 @@
       "ctrl-l": "workspace::ActivatePaneRight",
       "ctrl-j": "workspace::ActivatePaneDown",
       "ctrl-k": "workspace::ActivatePaneUp",
+      // Unbinds bare space (move right, same as `l`) so space chords wait for the next key
+      // instead of timing out after 1 s.
+      "space": null,
       // Rebinds Zed's default `gi` (insert at last insert position).
       "g i": "editor::GoToImplementation"
     }
@@ -40,6 +43,20 @@
         "ctrl-> e x p l a i n space t h i s space c o d e enter"
       ],
       "space a q": "agent::AddSelectionToThread"
+    }
+  },
+  {
+    // --- Markdown preview ---
+    // space m t  (markdown toggle) switch a .md file between source and rendered preview (built-in: ctrl-shift-v)
+    "context": "Editor && extension == md && vim_mode == normal && !menu",
+    "bindings": {
+      "space m t": "markdown::OpenPreview"
+    }
+  },
+  {
+    "context": "MarkdownPreview",
+    "bindings": {
+      "space m t": "markdown::CloseAndReturnToEditor"
     }
   }
 ]
