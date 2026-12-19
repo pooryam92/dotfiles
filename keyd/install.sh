@@ -41,7 +41,7 @@ sync_config() {
   # Restart rather than `keyd reload`: keyd v2.6.0's reload frees configs without clearing
   # active_kbd, so a mouse click/scroll before the next keypress segfaults the daemon.
   sudo systemctl restart keyd
-  info "keyd: CapsLock = Esc/Ctrl; Alt/Shift/Ctrl = composable one-shot; Right Alt = Super."
+  info "keyd: CapsLock = Esc/Ctrl; Alt/Shift/Ctrl = composable one-shot; Right Ctrl = Super."
 }
 
 cmd_install() {

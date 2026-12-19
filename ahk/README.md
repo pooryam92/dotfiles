@@ -33,8 +33,9 @@ choose **Reload Script**. Rerunning `install` leaves a running keymap alone.
 | Left or right Shift | One-shot Shift | Shift |
 | Left Ctrl | One-shot Ctrl | Ctrl |
 
-Right Alt keeps its Windows behavior, including AltGr where available.
-The [Linux keymap](../keyd/README.md) uses it for Super.
+Right Alt keeps its normal behavior, including AltGr where available.
+The [Linux keymap](../keyd/README.md) maps Right Ctrl to Super. On Windows,
+Right Ctrl remains Ctrl.
 
 ### One-shot modifiers
 

@@ -16,8 +16,7 @@ files to it and run the Windows helpers from it.
 
 **A full install changes keyboard shortcuts.** On both platforms, tap CapsLock
 for Esc, hold it for Ctrl, and press Esc to toggle CapsLock. Linux also maps
-Right Alt to Super on all keyboards, so review [keyd](keyd/README.md) first
-if you use AltGr. To choose individual tools, run their
+[Right Ctrl to Super](keyd/README.md) on all keyboards. To choose individual tools, run their
 [installers separately](#how-the-installers-work).
 
 ### Linux (Pop!_OS / Ubuntu)

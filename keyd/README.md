@@ -32,12 +32,11 @@ the repo file.
 | Left Alt | One-shot Alt | Alt |
 | Left or right Shift | One-shot Shift | Shift |
 | Left Ctrl | One-shot Ctrl | Ctrl |
-| Right Alt | Super | Super |
+| Right Ctrl | Super | Super |
 
-**Right Alt replaces AltGr** to provide a working Super key on a laptop
-with a faulty Super switch. If you type symbols with AltGr, review the
-`rightalt = layer(meta)` line before installing. The
-[Windows keymap](../ahk/README.md) leaves Right Alt alone.
+Right Ctrl replaces the laptop’s broken Super key. Use Left Ctrl or hold
+CapsLock for Ctrl. Right Alt keeps its normal behavior, including AltGr
+on layouts that support it.
 
 ## One-shot modifiers
 
